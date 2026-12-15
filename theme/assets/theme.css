@@ -6,6 +6,8 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -16,6 +18,12 @@ body {
   background-color: var(--color-bg);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+main,
+section {
   max-width: 100%;
 }
 
@@ -33,6 +41,10 @@ body {
 
 .vc-pop__track {
   margin: 14px;
+}
+
+.vc-tables__title, .vc-tables__prices{
+  padding: 16px;
 }
 
 img {

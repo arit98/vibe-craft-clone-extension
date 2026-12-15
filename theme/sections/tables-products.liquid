@@ -45,7 +45,7 @@
     right: 60px;
     bottom: 0;
     height: 1px;
-    background-color: #19391F;
+    background: linear-gradient(90deg, #2d4c2b 0%, #2d4c2b 2%, rgba(45, 76, 43, 0) 100%);
     z-index: 1;
   }
 
@@ -54,6 +54,7 @@
     align-items: flex-end;
     justify-content: flex-start;
     gap: 12px;
+    padding: 0 14px;
     overflow-x: auto;
     scrollbar-width: none;
     position: relative;
@@ -66,6 +67,7 @@
 
   .vc-tables__tab {
     position: relative;
+    z-index: 2;
     flex: 0 0 auto;
     min-width: 130px;
     display: flex;
@@ -83,36 +85,49 @@
   }
 
   .vc-tables__tab.is-active {
-    background: linear-gradient(180deg, #f6f7f2 0%, #ffffff 100%);
-    border-color: #2d4c2b;
+    background: transparent;
+    border-color: transparent;
     color: #36451e;
     padding-top: 14px;
     padding-bottom: 16px;
   }
 
-  .vc-tables__tab.is-active::before,
-  .vc-tables__tab.is-active::after {
+  .vc-tables__tab-indicator {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 100%;
+    border: 0.5px solid #2d4c2b;
+    border-bottom: none;
+    border-radius: 14px 14px 0 0;
+    background: linear-gradient(180deg, #f6f7f2 0%, #ffffff 100%);
+    pointer-events: none;
+    z-index: 1;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .vc-tables__tab-indicator::before,
+  .vc-tables__tab-indicator::after {
     content: "";
     position: absolute;
     bottom: 0;
     width: 14px;
     height: 14px;
     pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease;
   }
 
-  .vc-tables__tab.is-active::before {
+  .vc-tables__tab-indicator::before {
     left: -14px;
-    border-bottom: 1px solid #2d4c2b;
-    border-right: 1px solid #2d4c2b;
+    border-bottom: 0px solid #2d4c2b;
+    border-right: 0.5px solid #2d4c2b;
     border-bottom-right-radius: 14px;
     box-shadow: 4px 4px 0 4px #ffffff;
   }
 
-  .vc-tables__tab.is-active::after {
+  .vc-tables__tab-indicator::after {
     right: -14px;
-    border-bottom: 1px solid #2d4c2b;
-    border-left: 1px solid #2d4c2b;
+    border-bottom: 0px solid #2d4c2b;
+    border-left: 0.5px solid #2d4c2b;
     border-bottom-left-radius: 14px;
     box-shadow: -4px 4px 0 4px #ffffff;
   }
@@ -214,6 +229,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top center;
     display: block;
     pointer-events: none;
   }
@@ -537,6 +553,7 @@
 
   <div class="vc-tables__tabs-wrap">
     <div class="vc-tables__tabs" role="tablist" aria-label="{{ heading | escape }} categories">
+      <span class="vc-tables__tab-indicator" aria-hidden="true"></span>
       {%- if use_blocks -%}
         {%- for block in section.blocks -%}
           {%- assign cat_col = collections[block.settings.collection] -%}
@@ -934,6 +951,19 @@
     const tabs = root.querySelectorAll('.vc-tables__tab');
     const panels = root.querySelectorAll('.vc-tables__panel');
     const viewAll = document.getElementById('vc-tables-view-all-{{ section.id }}');
+    const indicator = root.querySelector('.vc-tables__tab-indicator');
+
+    function moveIndicator(activeTab) {
+      if (!indicator || !activeTab) return;
+      indicator.style.width = activeTab.offsetWidth + 'px';
+      indicator.style.transform = 'translateX(' + activeTab.offsetLeft + 'px)';
+    }
+
+    const initialActive = root.querySelector('.vc-tables__tab.is-active') || tabs[0];
+    moveIndicator(initialActive);
+    window.addEventListener('resize', () => {
+      moveIndicator(root.querySelector('.vc-tables__tab.is-active') || tabs[0]);
+    });
 
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
@@ -945,6 +975,7 @@
         });
         tab.classList.add('is-active');
         tab.setAttribute('aria-selected', 'true');
+        moveIndicator(tab);
 
         panels.forEach((p) => {
           p.classList.toggle('is-active', p.getAttribute('data-panel') === target);

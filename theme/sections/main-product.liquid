@@ -1,0 +1,543 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign has_discount = false -%}
+{%- if current_variant.compare_at_price > current_variant.price -%}
+  {%- assign has_discount = true -%}
+  {%- assign discount_pct = current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round -%}
+{%- endif -%}
+
+<section class="main-product">
+  <div class="container">
+    {% render 'breadcrumbs', product: product %}
+
+    <div class="main-product__grid">
+      <!-- Left: Product Gallery -->
+      <div class="product-gallery" data-product-gallery>
+        <div class="product-gallery__main">
+          {%- if product.featured_image != blank -%}
+            <img
+              src="{{ product.featured_image | image_url: width: 1000 }}"
+              alt="{{ product.featured_image.alt | default: product.title | escape }}"
+              data-gallery-main
+              width="800"
+              height="800"
+            >
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'product-gallery__placeholder' }}
+          {%- endif -%}
+        </div>
+
+        {%- if product.images.size > 1 -%}
+          <div class="product-gallery__thumbs">
+            {%- for image in product.images -%}
+              <button
+                type="button"
+                class="product-gallery__thumb {% if forloop.first %}is-active{% endif %}"
+                data-gallery-thumb
+                data-full-src="{{ image | image_url: width: 1000 }}"
+                data-alt="{{ image.alt | default: product.title | escape }}"
+                aria-label="View image {{ forloop.index }}"
+              >
+                <img src="{{ image | image_url: width: 160 }}" alt="{{ image.alt | default: product.title | escape }}" loading="lazy" width="80" height="80">
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Right: Product Info & Purchase Controls -->
+      <div class="product-info">
+        <h1 class="product-info__title">{{ product.title }}</h1>
+
+        <div class="product-info__rating">
+          <span class="product-info__stars" aria-hidden="true">★★★★★</span>
+          <span>4.8 (124 Reviews)</span>
+        </div>
+
+        <div class="product-info__price-row">
+          <span class="product-info__price" data-product-price>{{ current_variant.price | money }}</span>
+          <span class="product-info__compare" data-product-compare-price {% unless has_discount %}hidden{% endunless %}>
+            {{ current_variant.compare_at_price | money }}
+          </span>
+          {%- if has_discount -%}
+            <span class="product-info__discount">{{ discount_pct }}% OFF</span>
+          {%- endif -%}
+        </div>
+        <p class="product-info__tax-note">Inclusive of all taxes. Free shipping on prepaid orders.</p>
+
+        {%- form 'product', product, data-product-form: '' -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+          {%- unless product.has_only_default_variant -%}
+            <div class="product-variants">
+              {%- for option in product.options_with_values -%}
+                <fieldset class="product-variant-group" data-option-select>
+                  <legend class="product-variant-group__label">{{ option.name }}</legend>
+                  <div class="product-variant-group__options">
+                    {%- for value in option.values -%}
+                      <label class="variant-pill">
+                        <input
+                          type="radio"
+                          name="options[{{ option.name | escape }}]"
+                          value="{{ value | escape }}"
+                          {% if option.selected_value == value %}checked{% endif %}
+                        >
+                        <span>{{ value }}</span>
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                </fieldset>
+              {%- endfor -%}
+            </div>
+          {%- endunless -%}
+
+          <div class="product-purchase-row">
+            <div class="quantity-selector" data-quantity-selector>
+              <button type="button" class="quantity-selector__btn" data-qty-minus aria-label="Decrease quantity">&minus;</button>
+              <input type="number" name="quantity" value="1" min="1" aria-label="{{ 'products.product.quantity' | t }}" class="quantity-selector__input">
+              <button type="button" class="quantity-selector__btn" data-qty-plus aria-label="Increase quantity">+</button>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary product-info__add-btn"
+              data-add-to-cart
+              {% unless current_variant.available %}disabled{% endunless %}
+            >
+              {%- if current_variant.available -%}
+                {{ 'products.product.add_to_cart' | t }}
+              {%- else -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- endif -%}
+            </button>
+          </div>
+
+          <div class="product-info__buy-now">
+            {{ form | payment_button }}
+          </div>
+        {%- endform -%}
+
+        <!-- PIN Code Delivery Checker -->
+        <div class="pin-checker">
+          <p class="pin-checker__title">Check Estimated Delivery</p>
+          <form class="pin-checker__form" data-pin-checker>
+            <input type="text" name="pincode" maxlength="6" placeholder="Enter 6-digit PIN code" class="pin-checker__input" aria-label="PIN code">
+            <button type="submit" class="btn btn-outline pin-checker__btn">Check</button>
+          </form>
+          <p class="pin-checker__result" data-pin-result></p>
+        </div>
+
+        <!-- Product Highlights -->
+        <ul class="product-highlights">
+          <li>✓ Handcrafted Premium Quality Finish</li>
+          <li>✓ 100% Secure Damage-Proof Packaging</li>
+          <li>✓ Easy 7-Day Replacement Guarantee</li>
+          <li>✓ Free Pan-India Shipping</li>
+        </ul>
+
+        <!-- Accordions: Description & Specifications -->
+        <div class="product-accordions">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" data-accordion-trigger aria-expanded="true">
+              <span>Product Description</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">
+              {{ product.description }}
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" data-accordion-trigger aria-expanded="false">
+              <span>Product Specifications</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel" hidden>
+              <table class="specs-table">
+                <tbody>
+                  <tr><th>Brand</th><td>{{ product.vendor | default: shop.name }}</td></tr>
+                  <tr><th>Category</th><td>{{ product.type | default: 'Home Decor' }}</td></tr>
+                  <tr><th>SKU</th><td>{{ current_variant.sku | default: 'VC-DECOR-01' }}</td></tr>
+                  <tr><th>Country of Origin</th><td>India</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="ProductVariantsJson">
+  [
+    {%- for variant in product.variants -%}
+      {
+        "id": {{ variant.id }},
+        "available": {{ variant.available }},
+        "price": {{ variant.price }},
+        "compare_at_price": {{ variant.compare_at_price | default: 0 }},
+        "price_formatted": {{ variant.price | money | json }},
+        "compare_formatted": {{ variant.compare_at_price | money | json }},
+        "options": {{ variant.options | json }}
+      }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+</script>
+
+<style>
+  .main-product {
+    padding: 32px 0 64px;
+  }
+  .breadcrumbs {
+    margin-bottom: 24px;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+  }
+  .breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .breadcrumbs__item a:hover {
+    color: var(--color-primary);
+  }
+  .main-product__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .product-gallery__main {
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-bg-warm);
+    margin-bottom: 16px;
+  }
+  .product-gallery__main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .product-gallery__main:hover img {
+    transform: scale(1.02);
+  }
+  .product-gallery__thumbs {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .product-gallery__thumbs::-webkit-scrollbar {
+    display: none;
+  }
+  .product-gallery__thumb {
+    width: 88px;
+    height: 88px;
+    padding: 0;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    cursor: pointer;
+    background: #ffffff;
+    flex: 0 0 auto;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .product-gallery__thumb:hover,
+  .product-gallery__thumb.is-active {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+  }
+  .product-gallery__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .product-info__title {
+    margin: 0 0 10px;
+    font-size: 1.75rem;
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--color-text);
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .product-info__rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    margin-bottom: 16px;
+  }
+  .product-info__stars {
+    color: #f59e0b;
+  }
+  .product-info__price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .product-info__price {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--color-text);
+  }
+  .product-info__compare {
+    font-size: 1.125rem;
+    color: var(--color-text-muted);
+    text-decoration: line-through;
+  }
+  .product-info__discount {
+    background: var(--color-sale);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .product-info__tax-note {
+    margin: 0 0 24px;
+    font-size: 0.8125rem;
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+  .product-variant-group {
+    border: none;
+    padding: 0;
+    margin: 0 0 20px;
+  }
+  .product-variant-group__label {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text);
+  }
+  .product-variant-group__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .variant-pill input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .variant-pill span {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--color-text);
+  }
+  .variant-pill:hover span {
+    border-color: var(--color-primary);
+  }
+  .variant-pill input:checked + span {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .product-purchase-row {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .quantity-selector {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .quantity-selector__btn {
+    width: 44px;
+    height: 48px;
+    background: var(--color-bg-warm);
+    border: none;
+    font-size: 1.125rem;
+    cursor: pointer;
+    color: var(--color-text);
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .quantity-selector__btn:hover {
+    background-color: var(--color-primary);
+    color: #ffffff;
+  }
+  .quantity-selector__input {
+    width: 60px;
+    height: 48px;
+    text-align: center;
+    border: none;
+    border-left: 1px solid var(--color-border);
+    border-right: 1px solid var(--color-border);
+    font-weight: 600;
+    outline: none;
+  }
+  .product-info__add-btn {
+    flex: 1;
+    height: 48px;
+    padding: 0 24px;
+    font-size: 0.875rem;
+  }
+  .product-info__buy-now {
+    margin-bottom: 24px;
+  }
+  .pin-checker {
+    background: var(--color-bg-warm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 24px;
+  }
+  .pin-checker__title {
+    margin: 0 0 10px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .pin-checker__form {
+    display: flex;
+    gap: 10px;
+  }
+  .pin-checker__input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .pin-checker__input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(14, 61, 34, 0.1);
+  }
+  .pin-checker__btn {
+    padding: 12px 24px;
+    font-size: 0.8125rem;
+  }
+  .pin-checker__result {
+    margin: 10px 0 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+  .pin-checker__result.is-success { color: var(--color-primary); }
+  .pin-checker__result.is-error { color: var(--color-sale); }
+  .product-highlights {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    font-size: 0.8125rem;
+    color: var(--color-text);
+  }
+  .product-highlights li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--color-bg-warm);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+  }
+  .accordion-item {
+    border-top: 1px solid var(--color-border);
+  }
+  .accordion-item:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .accordion-trigger {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    background: none;
+    border: none;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    color: var(--color-text);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .accordion-trigger:hover {
+    color: var(--color-primary);
+  }
+  .accordion-trigger span:last-child {
+    font-size: 1.25rem;
+    font-weight: 300;
+    transition: transform 0.2s ease;
+    color: var(--color-text-muted);
+  }
+  .accordion-trigger[aria-expanded="true"] span:last-child {
+    transform: rotate(45deg);
+  }
+  .accordion-panel {
+    padding-bottom: 20px;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+  .accordion-panel[hidden] {
+    display: none;
+  }
+  .specs-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .specs-table th,
+  .specs-table td {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+  }
+  .specs-table th {
+    width: 40%;
+    color: var(--color-text);
+    font-weight: 600;
+  }
+  @media (max-width: 991px) {
+    .main-product__grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .product-highlights {
+      grid-template-columns: 1fr;
+    }
+    .product-info__title {
+      font-size: 1.5rem;
+    }
+    .product-info__price {
+      font-size: 1.75rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Main Product",
+  "settings": []
+}
+{% endschema %}

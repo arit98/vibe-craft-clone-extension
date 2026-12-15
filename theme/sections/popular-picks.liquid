@@ -1,0 +1,355 @@
+{%- liquid
+  assign heading = section.settings.heading | default: 'Popular Picks'
+  assign subtitle = section.settings.subtitle | default: 'Explore our most loved products'
+-%}
+
+<style>
+  #vc-popular-{{ section.id }} {
+    background-color: #ffffff;
+    width: 100%;
+    padding: 36px 0 44px;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  #vc-popular-{{ section.id }} .vc-pop__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 60px;
+    margin-bottom: 18px;
+  }
+
+  #vc-popular-{{ section.id }} .vc-pop__heading {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.2;
+  }
+
+  #vc-popular-{{ section.id }} .vc-pop__subtitle {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 1.4;
+  }
+
+  #vc-popular-{{ section.id }} .vc-pop__nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #vc-popular-{{ section.id }} .vc-pop__nav-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid #e5e7eb;
+    background-color: #ffffff;
+    color: #111827;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  #vc-popular-{{ section.id }} .vc-pop__nav-btn:hover {
+    background-color: #f9fafb;
+    transform: translateY(-1px);
+  }
+
+  #vc-popular-{{ section.id }} .vc-pop__track {
+    display: flex;
+    gap: 20px;
+    padding: 48px 60px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  #vc-popular-{{ section.id }} .vc-pop__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  #vc-popular-{{ section.id }} .vc-pop__card {
+    flex: 0 0 230px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 175px;
+    padding: 0 16px 16px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, #4b5d4e 0%, #2b3c2f 100%);
+    text-decoration: none;
+    scroll-snap-align: start;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  #vc-popular-{{ section.id }} .vc-pop__card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  #vc-popular-{{ section.id }} .vc-pop__media {
+    width: 150px;
+    height: 130px;
+    margin: -48px auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  #vc-popular-{{ section.id }} .vc-pop__img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.18));
+  }
+
+  #vc-popular-{{ section.id }} .vc-pop__footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  #vc-popular-{{ section.id }} .vc-pop__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+  }
+
+  #vc-popular-{{ section.id }} .vc-pop__price {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.3;
+  }
+
+  #vc-popular-{{ section.id }} .vc-pop__arrow {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  @media (max-width: 767px) {
+    #vc-popular-{{ section.id }} {
+      padding: 24px 0 32px;
+    }
+    #vc-popular-{{ section.id }} .vc-pop__header {
+      padding: 0 16px;
+    }
+    #vc-popular-{{ section.id }} .vc-pop__heading {
+      font-size: 20px;
+    }
+    #vc-popular-{{ section.id }} .vc-pop__nav {
+      display: none;
+    }
+    #vc-popular-{{ section.id }} .vc-pop__track {
+      padding: 44px 16px 10px;
+      gap: 14px;
+    }
+    #vc-popular-{{ section.id }} .vc-pop__card {
+      flex: 0 0 185px;
+      min-height: 155px;
+    }
+    #vc-popular-{{ section.id }} .vc-pop__media {
+      width: 120px;
+      height: 105px;
+      margin: -42px auto 6px;
+    }
+  }
+</style>
+
+<section id="vc-popular-{{ section.id }}" aria-label="{{ heading | escape }}">
+  <div class="vc-pop__header">
+    <div>
+      <h2 class="vc-pop__heading">{{ heading | escape }}</h2>
+      {%- if subtitle != blank -%}
+        <p class="vc-pop__subtitle">{{ subtitle | escape }}</p>
+      {%- endif -%}
+    </div>
+    <div class="vc-pop__nav">
+      <button type="button" class="vc-pop__nav-btn" data-dir="prev" aria-label="Previous">&#8249;</button>
+      <button type="button" class="vc-pop__nav-btn" data-dir="next" aria-label="Next">&#8250;</button>
+    </div>
+  </div>
+
+  <div class="vc-pop__track" id="vc-pop-track-{{ section.id }}">
+    {%- if section.settings.products != blank and section.settings.products.size > 0 -%}
+      {%- for product in section.settings.products -%}
+        <a href="{{ product.url }}" class="vc-pop__card">
+          <div class="vc-pop__media">
+            {%- if product.featured_image != blank -%}
+              <img src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.title | escape }}" width="150" height="130" class="vc-pop__img" loading="lazy">
+            {%- endif -%}
+          </div>
+          <div class="vc-pop__footer">
+            <div>
+              <h3 class="vc-pop__title">{{ product.title | escape }}</h3>
+              <p class="vc-pop__price">Starting At {{ product.price | money }}</p>
+            </div>
+            <span class="vc-pop__arrow" aria-hidden="true">&#8594;</span>
+          </div>
+        </a>
+      {%- endfor -%}
+    {%- elsif section.settings.collections != blank and section.settings.collections.size > 0 -%}
+      {%- for col in section.settings.collections -%}
+        {%- assign col_img = col.image | default: col.products.first.featured_image -%}
+        <a href="{{ col.url }}" class="vc-pop__card">
+          <div class="vc-pop__media">
+            {%- if col_img != blank -%}
+              <img src="{{ col_img | image_url: width: 400 }}" alt="{{ col.title | escape }}" width="150" height="130" class="vc-pop__img" loading="lazy">
+            {%- endif -%}
+          </div>
+          <div class="vc-pop__footer">
+            <div>
+              <h3 class="vc-pop__title">{{ col.title | escape }}</h3>
+              {%- if col.products.first != blank -%}
+                <p class="vc-pop__price">Starting At {{ col.products.first.price | money }}</p>
+              {%- endif -%}
+            </div>
+            <span class="vc-pop__arrow" aria-hidden="true">&#8594;</span>
+          </div>
+        </a>
+      {%- endfor -%}
+    {%- elsif section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        {%- assign col = collections[block.settings.collection] -%}
+        {%- assign prod = block.settings.product -%}
+        {%- assign card_title = block.settings.title | default: prod.title | default: col.title | default: 'Category' -%}
+        {%- assign card_url = block.settings.link | default: prod.url | default: col.url | default: '#' -%}
+        {%- assign card_img = block.settings.image | default: prod.featured_image | default: col.image | default: col.products.first.featured_image -%}
+        <a href="{{ card_url }}" class="vc-pop__card" {{ block.shopify_attributes }}>
+          <div class="vc-pop__media">
+            {%- if card_img != blank -%}
+              <img src="{{ card_img | image_url: width: 400 }}" alt="{{ card_title | escape }}" width="150" height="130" class="vc-pop__img" loading="lazy">
+            {%- endif -%}
+          </div>
+          <div class="vc-pop__footer">
+            <div>
+              <h3 class="vc-pop__title">{{ card_title | escape }}</h3>
+              {%- if block.settings.price_text != blank -%}
+                <p class="vc-pop__price">{{ block.settings.price_text | escape }}</p>
+              {%- elsif prod != blank -%}
+                <p class="vc-pop__price">Starting At {{ prod.price | money }}</p>
+              {%- endif -%}
+            </div>
+            <span class="vc-pop__arrow" aria-hidden="true">&#8594;</span>
+          </div>
+        </a>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function () {
+    const root = document.getElementById('vc-popular-{{ section.id }}');
+    const track = document.getElementById('vc-pop-track-{{ section.id }}');
+    if (!root || !track) return;
+
+    root.querySelectorAll('.vc-pop__nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const dir = btn.getAttribute('data-dir') === 'prev' ? -1 : 1;
+        track.scrollBy({ left: dir * 500, behavior: 'smooth' });
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Popular Picks",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Popular Picks"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Explore our most loved products"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Products (auto-generate cards)",
+      "limit": 16
+    },
+    {
+      "type": "collection_list",
+      "id": "collections",
+      "label": "Collections (auto-generate cards)",
+      "limit": 16
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pick",
+      "name": "Pick Card",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product (optional)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Custom title"
+        },
+        {
+          "type": "text",
+          "id": "price_text",
+          "label": "Price label (e.g. Starting At ₹ 10,679)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Popular Picks"
+    }
+  ]
+}
+{% endschema %}

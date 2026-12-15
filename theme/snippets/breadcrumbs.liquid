@@ -1,0 +1,22 @@
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol class="breadcrumbs__list">
+    <li class="breadcrumbs__item">
+      <a href="{{ routes.root_url }}">Home</a>
+    </li>
+    {%- if collection -%}
+      <li class="breadcrumbs__item">
+        <span aria-hidden="true">/</span>
+        <a href="{{ collection.url }}">{{ collection.title }}</a>
+      </li>
+    {%- elsif product.collections.size > 0 -%}
+      <li class="breadcrumbs__item">
+        <span aria-hidden="true">/</span>
+        <a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a>
+      </li>
+    {%- endif -%}
+    <li class="breadcrumbs__item" aria-current="page">
+      <span aria-hidden="true">/</span>
+      <span>{{ product.title }}</span>
+    </li>
+  </ol>
+</nav>

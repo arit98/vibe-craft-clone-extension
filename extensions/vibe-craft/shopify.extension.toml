@@ -1,0 +1,14 @@
+api_version = "2026-04"
+
+[[extensions]]
+# Change the merchant-facing name of the extension in locales/en.default.json
+name = "t:name"
+handle = "vibe-craft"
+type = "ui_extension"
+uid = "a285ebcb-e9a4-8a78-80d2-b1bdc9a2c152039c41ed"
+
+# Only 1 target can be specified for each app-home extension
+[[extensions.targeting]]
+module = "./src/AppHome.jsx"
+target = "admin.app.home.render"
+assets = "./assets"

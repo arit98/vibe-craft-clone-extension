@@ -1,0 +1,522 @@
+<style>
+  #vc-footer-{{ section.id }} {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: {{ section.settings.text_color | default: '#ffffff' }};
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__trust {
+    background-color: {{ section.settings.trust_bg_color | default: '#5F6354' }};
+    padding: 18px 60px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__trust-grid {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__trust-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__trust-icon {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    color: #ffffff;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__trust-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__trust-sub {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.3;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__main {
+    background-color: {{ section.settings.footer_bg_color | default: '#1b3b1e' }};
+    position: relative;
+    overflow: hidden;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 44px 60px 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.25fr;
+    gap: 32px;
+    position: relative;
+    z-index: 2;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__col-title {
+    margin: 0 0 16px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__link {
+    color: rgba(255, 255, 255, 0.88);
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.35;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.15s ease;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__newsletter-desc {
+    margin: 0 0 16px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.5;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__form {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border-radius: 999px;
+    padding: 4px 4px 4px 16px;
+    margin-bottom: 18px;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+    color: #111827;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__submit {
+    flex: 0 0 auto;
+    padding: 9px 22px;
+    border-radius: 999px;
+    border: none;
+    background-color: #1f2937;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__submit:hover {
+    background-color: #111827;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__socials {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__social {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #1b3b1e;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.15s ease;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__social:hover {
+    transform: translateY(-2px);
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__art {
+    width: 100%;
+    display: block;
+    position: relative;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__art-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__art .vc-ft__payments {
+    position: absolute;
+    right: 24px;
+    bottom: 14px;
+    z-index: 3;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__payments {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__pay-label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    margin-right: 2px;
+  }
+
+  #vc-footer-{{ section.id }} .vc-ft__pay-card {
+    background-color: #ffffff;
+    border-radius: 5px;
+    padding: 4px 10px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1023px) {
+    #vc-footer-{{ section.id }} .vc-ft__trust,
+    #vc-footer-{{ section.id }} .vc-ft__inner,
+    #vc-footer-{{ section.id }} .vc-ft__bottom {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    #vc-footer-{{ section.id }} .vc-ft__trust-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    #vc-footer-{{ section.id }} .vc-ft__inner {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 639px) {
+    #vc-footer-{{ section.id }} .vc-ft__trust,
+    #vc-footer-{{ section.id }} .vc-ft__inner,
+    #vc-footer-{{ section.id }} .vc-ft__bottom {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+    #vc-footer-{{ section.id }} .vc-ft__trust-grid,
+    #vc-footer-{{ section.id }} .vc-ft__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<footer id="vc-footer-{{ section.id }}">
+  {%- if section.settings.show_trust_bar -%}
+  <div class="vc-ft__trust">
+    <div class="vc-ft__trust-grid">
+      <div class="vc-ft__trust-item">
+        <svg class="vc-ft__trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <div>
+          <p class="vc-ft__trust-title">{{ section.settings.trust_1_title | default: 'Trusted By 700000+' | escape }}</p>
+          <p class="vc-ft__trust-sub">{{ section.settings.trust_1_sub | default: 'Customers' | escape }}</p>
+        </div>
+      </div>
+
+      <div class="vc-ft__trust-item">
+        <svg class="vc-ft__trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="1" y="6" width="15" height="10" rx="1.5"/>
+          <path d="M16 9h4l3 3v4h-7V9z"/>
+          <circle cx="6" cy="18" r="2"/>
+          <circle cx="19" cy="18" r="2"/>
+        </svg>
+        <div>
+          <p class="vc-ft__trust-title">{{ section.settings.trust_2_title | default: 'Next Day Dispatch' | escape }}</p>
+          <p class="vc-ft__trust-sub">{{ section.settings.trust_2_sub | default: 'Fast shipping all over India' | escape }}</p>
+        </div>
+      </div>
+
+      <div class="vc-ft__trust-item">
+        <svg class="vc-ft__trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>
+        </svg>
+        <div>
+          <p class="vc-ft__trust-title">{{ section.settings.trust_3_title | default: 'Unique Designs' | escape }}</p>
+          <p class="vc-ft__trust-sub">{{ section.settings.trust_3_sub | default: 'World class Quality and Design experience' | escape }}</p>
+        </div>
+      </div>
+
+      <div class="vc-ft__trust-item">
+        <svg class="vc-ft__trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M6 4h12M6 9h12M13 4a4 4 0 0 1 0 8H6l8 8"/>
+        </svg>
+        <div>
+          <p class="vc-ft__trust-title">{{ section.settings.trust_4_title | default: '100% Secure Payment' | escape }}</p>
+          <p class="vc-ft__trust-sub">{{ section.settings.trust_4_sub | default: 'Trusted & Secure Payment' | escape }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  {%- endif -%}
+
+  <div class="vc-ft__main">
+    <div class="vc-ft__inner">
+      <div>
+        <h3 class="vc-ft__col-title">{{ section.settings.col1_title | default: 'Top Categories' | escape }}</h3>
+        <ul class="vc-ft__links">
+          {%- assign menu_1 = linklists[section.settings.col1_menu] -%}
+          {%- if menu_1 != blank and menu_1.links.size > 0 -%}
+            {%- for link in menu_1.links -%}
+              <li><a href="{{ link.url }}" class="vc-ft__link">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          {%- else -%}
+            <li><a href="/collections/paintings" class="vc-ft__link">Paintings</a></li>
+            <li><a href="/collections/tables" class="vc-ft__link">Tables</a></li>
+            <li><a href="/collections/mirrors" class="vc-ft__link">Mirror</a></li>
+            <li><a href="/collections/chairs" class="vc-ft__link">Chairs</a></li>
+            <li><a href="/collections/lamps" class="vc-ft__link">Lamp</a></li>
+            <li><a href="/collections/lighting" class="vc-ft__link">Lighting</a></li>
+            <li><a href="/collections/pooja-essentials" class="vc-ft__link">Pooja Essentials</a></li>
+            <li><a href="/collections/frames" class="vc-ft__link">Frames</a></li>
+            <li><a href="/collections/clocks" class="vc-ft__link">Clocks</a></li>
+            <li><a href="/collections/acrylic-glass-painting" class="vc-ft__link">Acrylic Glass Painting</a></li>
+          {%- endif -%}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="vc-ft__col-title">{{ section.settings.col2_title | default: 'Further Info' | escape }}</h3>
+        <ul class="vc-ft__links">
+          {%- assign menu_2 = linklists[section.settings.col2_menu] -%}
+          {%- if menu_2 != blank and menu_2.links.size > 0 -%}
+            {%- for link in menu_2.links -%}
+              <li><a href="{{ link.url }}" class="vc-ft__link">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          {%- else -%}
+            <li><a href="/pages/about-us" class="vc-ft__link">About Us</a></li>
+            <li><a href="/policies/refund-policy" class="vc-ft__link">Return and Refund Policy</a></li>
+            <li><a href="/policies/shipping-policy" class="vc-ft__link">Shipping Policy</a></li>
+            <li><a href="/policies/privacy-policy" class="vc-ft__link">Privacy Policy</a></li>
+            <li><a href="/policies/terms-of-service" class="vc-ft__link">Terms of service</a></li>
+            <li><a href="/pages/testimonials" class="vc-ft__link">Customer Testimonials</a></li>
+            <li><a href="/pages/contact" class="vc-ft__link">Contact Us</a></li>
+            <li><a href="/pages/track-order" class="vc-ft__link">Track your Order</a></li>
+          {%- endif -%}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="vc-ft__col-title">{{ section.settings.col3_title | default: 'Contact us' | escape }}</h3>
+        <ul class="vc-ft__links">
+          <li>
+            <a href="{{ section.settings.track_url | default: '/pages/track-order' }}" class="vc-ft__link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+              <span>{{ section.settings.track_label | default: 'Track Order' | escape }}</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ section.settings.whatsapp_url | default: '#' }}" class="vc-ft__link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>{{ section.settings.whatsapp_label | default: 'WhatsApp Support' | escape }}</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:{{ section.settings.support_email | default: 'support@vibecrafts.com' }}" class="vc-ft__link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+              <span>{{ section.settings.support_email | default: 'support@vibecrafts.com' | escape }}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="vc-ft__col-title">{{ section.settings.newsletter_title | default: 'Sign up for email update' | escape }}</h3>
+        <p class="vc-ft__newsletter-desc">{{ section.settings.newsletter_desc | default: 'Keep up to date with our latest product launches, special offers and new arrivals.' | escape }}</p>
+
+        {%- if section.settings.show_newsletter -%}
+        {%- form 'customer', class: 'vc-ft__form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <input
+            type="email"
+            name="contact[email]"
+            class="vc-ft__input"
+            placeholder="{{ section.settings.newsletter_placeholder | default: 'Enter your email...' | escape }}"
+            aria-label="Email address"
+            required
+          >
+          <button type="submit" class="vc-ft__submit">{{ section.settings.newsletter_button | default: 'Submit' | escape }}</button>
+        {%- endform -%}
+        {%- endif -%}
+
+        <div class="vc-ft__socials">
+          {%- if section.settings.facebook_url != blank -%}
+            <a href="{{ section.settings.facebook_url }}" class="vc-ft__social" aria-label="Facebook">f</a>
+          {%- endif -%}
+          {%- if section.settings.instagram_url != blank -%}
+            <a href="{{ section.settings.instagram_url }}" class="vc-ft__social" aria-label="Instagram">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+            </a>
+          {%- endif -%}
+          {%- if section.settings.youtube_url != blank -%}
+            <a href="{{ section.settings.youtube_url }}" class="vc-ft__social" aria-label="YouTube">&#9654;</a>
+          {%- endif -%}
+          {%- if section.settings.pinterest_url != blank -%}
+            <a href="{{ section.settings.pinterest_url }}" class="vc-ft__social" aria-label="Pinterest">P</a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    {%- if section.settings.show_payments -%}
+      {%- capture payment_badges_html -%}
+        <div class="vc-ft__payments">
+          <span class="vc-ft__pay-label">{{ section.settings.payment_label | default: 'We accept' | escape }}</span>
+          {%- assign badges = section.settings.payment_badges | default: 'Paytm, PhonePe, UPI, G Pay, BHIM, Amazon Pay, RuPay, VISA, Mastercard, AMEX, NetBanking, COD' | split: ',' -%}
+          {%- for badge in badges -%}
+            {%- assign b_name = badge | strip -%}
+            {%- assign b_key = b_name | downcase -%}
+            {%- case b_key -%}
+              {%- when 'paytm' -%}
+                <span class="vc-ft__pay-card"><span style="color:#002970">pay</span><span style="color:#00baf2">tm</span></span>
+              {%- when 'phonepe' -%}
+                <span class="vc-ft__pay-card" style="color:#5f259f;gap:4px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:#5f259f;color:#fff;font-size:9px;">&#2346;&#2375;</span>PhonePe</span>
+              {%- when 'upi' -%}
+                <span class="vc-ft__pay-card" style="color:#4b5563;font-style:italic;">UPI<span style="color:#f97316;margin-left:1px;">&#9654;</span></span>
+              {%- when 'g pay' or 'gpay' or 'google pay' -%}
+                <span class="vc-ft__pay-card" style="gap:3px;"><span style="color:#4285F4">G</span><span style="color:#5f6368;font-weight:600">Pay</span></span>
+              {%- when 'rupay' -%}
+                <span class="vc-ft__pay-card" style="color:#1e3a8a;font-style:italic;">RuPay<span style="color:#f97316;margin-left:1px;">&#9654;</span></span>
+              {%- when 'visa' -%}
+                <span class="vc-ft__pay-card" style="color:#1a1f71;font-style:italic;letter-spacing:0.03em;">VISA</span>
+              {%- when 'mastercard' -%}
+                <span class="vc-ft__pay-card" style="gap:4px;"><span style="display:inline-flex;align-items:center;"><span style="width:12px;height:12px;border-radius:50%;background:#eb001b;display:inline-block;"></span><span style="width:12px;height:12px;border-radius:50%;background:#f79e1b;display:inline-block;margin-left:-5px;opacity:0.9;"></span></span><span style="color:#111827;font-size:10px;font-weight:700;">Mastercard</span></span>
+              {%- when 'bhim' -%}
+                <span class="vc-ft__pay-card" style="color:#004c8f;font-style:italic;">BHIM<span style="color:#f97316;margin-left:1px;">&#9654;</span></span>
+              {%- when 'amazon pay' or 'amazonpay' -%}
+                <span class="vc-ft__pay-card" style="color:#232f3e;font-size:10.5px;">amazon<span style="color:#ff9900;margin-left:2px;">pay</span></span>
+              {%- when 'amex' or 'american express' -%}
+                <span class="vc-ft__pay-card" style="background:#006fcf;color:#ffffff;font-size:10.5px;letter-spacing:0.03em;">AMEX</span>
+              {%- when 'netbanking' or 'net banking' -%}
+                <span class="vc-ft__pay-card" style="color:#1f2937;font-size:10.5px;">NetBanking</span>
+              {%- when 'cod' or 'cash on delivery' -%}
+                <span class="vc-ft__pay-card" style="color:#15803d;font-size:10.5px;">COD</span>
+              {%- else -%}
+                <span class="vc-ft__pay-card" style="color:#111827;">{{ b_name | escape }}</span>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      {%- endcapture -%}
+    {%- endif -%}
+
+    {%- if section.settings.bottom_image != blank -%}
+      <div class="vc-ft__art">
+        {{ section.settings.bottom_image | image_url: width: 1920 | image_tag: alt: 'Footer decor illustration', class: 'vc-ft__art-img', loading: 'lazy' }}
+        {{ payment_badges_html }}
+      </div>
+    {%- elsif section.settings.show_payments -%}
+      <div style="max-width:1320px;margin:0 auto;padding:12px 60px 20px;display:flex;justify-content:flex-end;">
+        {{ payment_badges_html }}
+      </div>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colors & Visibility"
+    },
+    { "type": "checkbox", "id": "show_trust_bar", "label": "Show trust bar", "default": true },
+    { "type": "color", "id": "trust_bg_color", "label": "Trust bar background", "default": "#5F6354" },
+    { "type": "color", "id": "footer_bg_color", "label": "Footer background", "default": "#1b3b1e" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" },
+    {
+      "type": "header",
+      "content": "Trust Bar"
+    },
+    { "type": "text", "id": "trust_1_title", "label": "Trust 1 title", "default": "Trusted By 700000+" },
+    { "type": "text", "id": "trust_1_sub", "label": "Trust 1 subtitle", "default": "Customers" },
+    { "type": "text", "id": "trust_2_title", "label": "Trust 2 title", "default": "Next Day Dispatch" },
+    { "type": "text", "id": "trust_2_sub", "label": "Trust 2 subtitle", "default": "Fast shipping all over India" },
+    { "type": "text", "id": "trust_3_title", "label": "Trust 3 title", "default": "Unique Designs" },
+    { "type": "text", "id": "trust_3_sub", "label": "Trust 3 subtitle", "default": "World class Quality and Design experience" },
+    { "type": "text", "id": "trust_4_title", "label": "Trust 4 title", "default": "100% Secure Payment" },
+    { "type": "text", "id": "trust_4_sub", "label": "Trust 4 subtitle", "default": "Trusted & Secure Payment" },
+    {
+      "type": "header",
+      "content": "Columns"
+    },
+    { "type": "text", "id": "col1_title", "label": "Column 1 heading", "default": "Top Categories" },
+    { "type": "link_list", "id": "col1_menu", "label": "Column 1 menu" },
+    { "type": "text", "id": "col2_title", "label": "Column 2 heading", "default": "Further Info" },
+    { "type": "link_list", "id": "col2_menu", "label": "Column 2 menu" },
+    { "type": "text", "id": "col3_title", "label": "Column 3 heading", "default": "Contact us" },
+    { "type": "text", "id": "track_label", "label": "Track Order label", "default": "Track Order" },
+    { "type": "url", "id": "track_url", "label": "Track Order link" },
+    { "type": "text", "id": "whatsapp_label", "label": "WhatsApp Support label", "default": "WhatsApp Support" },
+    { "type": "url", "id": "whatsapp_url", "label": "WhatsApp Support link" },
+    { "type": "text", "id": "support_email", "label": "Support email", "default": "support@vibecrafts.com" },
+    {
+      "type": "header",
+      "content": "Newsletter & Socials"
+    },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter form", "default": true },
+    { "type": "text", "id": "newsletter_title", "label": "Newsletter heading", "default": "Sign up for email update" },
+    { "type": "text", "id": "newsletter_desc", "label": "Newsletter description", "default": "Keep up to date with our latest product launches, special offers and new arrivals." },
+    { "type": "text", "id": "newsletter_placeholder", "label": "Email placeholder", "default": "Enter your email..." },
+    { "type": "text", "id": "newsletter_button", "label": "Submit button label", "default": "Submit" },
+    { "type": "url", "id": "facebook_url", "label": "Facebook URL" },
+    { "type": "url", "id": "instagram_url", "label": "Instagram URL" },
+    { "type": "url", "id": "youtube_url", "label": "YouTube URL" },
+    { "type": "url", "id": "pinterest_url", "label": "Pinterest URL" },
+    {
+      "type": "header",
+      "content": "Bottom Bar & Payments"
+    },
+    { "type": "image_picker", "id": "bottom_image", "label": "Bottom decorative image" },
+    { "type": "text", "id": "copyright_text", "label": "Custom copyright text (optional)" },
+    { "type": "checkbox", "id": "show_payments", "label": "Show payment badges", "default": true },
+    { "type": "text", "id": "payment_label", "label": "Payment label", "default": "We accept" },
+    { "type": "text", "id": "payment_badges", "label": "Payment badges (comma-separated)", "default": "Paytm, PhonePe, UPI, G Pay, BHIM, Amazon Pay, RuPay, VISA, Mastercard, AMEX, NetBanking, COD" }
+  ]
+}
+{% endschema %}

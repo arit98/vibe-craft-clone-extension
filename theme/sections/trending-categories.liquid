@@ -1,0 +1,350 @@
+<style>
+  .vc-carousel-section {
+    background-color: #ffffff;
+    width: 100%;
+    padding: 24px 0;
+    overflow: hidden;
+  }
+
+  .vc-carousel__track {
+    display: flex;
+    gap: 20px;
+    padding: 0 55px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    cursor: grab;
+    user-select: none;
+  }
+
+  .vc-carousel__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vc-carousel__track.is-dragging {
+    cursor: grabbing;
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+
+  .vc-carousel__card {
+    position: relative;
+    flex: 0 0 calc((100% - 80px) / 5);
+    height: 610px;
+    border-radius: 15px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    text-decoration: none;
+    display: block;
+  }
+
+  .vc-carousel__bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    pointer-events: none;
+  }
+
+  .vc-carousel__placeholder {
+    width: 100%;
+    height: 100%;
+    background-color: #e5e7eb;
+    display: block;
+  }
+
+  .vc-carousel__gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 55%, rgba(0, 0, 0, 0.78) 100%);
+    pointer-events: none;
+  }
+
+  .vc-carousel__info {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 18px;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .vc-carousel__thumb {
+    width: 43px;
+    height: 43px;
+    border-radius: 8px;
+    border: 1.5px solid #ffffff;
+    object-fit: cover;
+    flex-shrink: 0;
+    background-color: #ffffff;
+  }
+
+  .vc-carousel__title {
+    margin-left: 10px;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (max-width: 1600px) {
+    .vc-carousel__card {
+      height: auto;
+      aspect-ratio: 343 / 610;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .vc-carousel__track {
+      padding: 0 24px;
+      gap: 16px;
+    }
+    .vc-carousel__card {
+      flex: 0 0 38%;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .vc-carousel__track {
+      padding: 0 16px;
+      gap: 14px;
+    }
+    .vc-carousel__card {
+      flex: 0 0 78%;
+    }
+    .vc-carousel__thumb {
+      width: 38px;
+      height: 38px;
+    }
+    .vc-carousel__title {
+      font-size: 15px;
+    }
+  }
+</style>
+
+<section class="vc-carousel-section" aria-label="Featured Products">
+  <div class="vc-carousel__track" id="vc-carousel-{{ section.id }}">
+    {%- assign dynamic_products = section.settings.products -%}
+    {%- if dynamic_products == blank and section.settings.collection != blank -%}
+      {%- assign dynamic_products = collections[section.settings.collection].products -%}
+    {%- endif -%}
+    {%- if dynamic_products != blank and dynamic_products.size > 0 -%}
+      {%- for card_product in dynamic_products -%}
+        {%- assign card_title = card_product.title -%}
+        {%- assign card_url = card_product.url -%}
+        {%- assign card_image = card_product.featured_image -%}
+        <a href="{{ card_url }}" class="vc-carousel__card">
+          {%- if card_image != blank -%}
+            <img
+              src="{{ card_image | image_url: width: 700 }}"
+              alt="{{ card_title | escape }}"
+              width="343"
+              height="610"
+              class="vc-carousel__bg"
+              loading="{% if forloop.index <= 5 %}eager{% else %}lazy{% endif %}"
+            >
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'vc-carousel__placeholder' }}
+          {%- endif -%}
+          <div class="vc-carousel__gradient"></div>
+          <div class="vc-carousel__info">
+            {%- if card_image != blank -%}
+              <img
+                src="{{ card_image | image_url: width: 120 }}"
+                alt="{{ card_title | escape }}"
+                width="43"
+                height="43"
+                class="vc-carousel__thumb"
+                loading="lazy"
+              >
+            {%- endif -%}
+            <span class="vc-carousel__title">{{ card_title }}</span>
+          </div>
+        </a>
+      {%- endfor -%}
+    {%- elsif section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        {%- assign card_product = block.settings.product -%}
+        {%- assign card_title = block.settings.title | default: card_product.title -%}
+        {%- assign card_url = block.settings.link | default: card_product.url | default: '#' -%}
+        {%- assign card_image = block.settings.image | default: card_product.featured_image -%}
+        <a href="{{ card_url }}" class="vc-carousel__card" {{ block.shopify_attributes }}>
+          {%- if card_image != blank -%}
+            <img
+              src="{{ card_image | image_url: width: 700 }}"
+              alt="{{ card_title | escape }}"
+              width="343"
+              height="610"
+              class="vc-carousel__bg"
+              loading="{% if forloop.index <= 5 %}eager{% else %}lazy{% endif %}"
+            >
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'vc-carousel__placeholder' }}
+          {%- endif -%}
+          <div class="vc-carousel__gradient"></div>
+          <div class="vc-carousel__info">
+            {%- if card_image != blank -%}
+              <img
+                src="{{ card_image | image_url: width: 120 }}"
+                alt="{{ card_title | escape }}"
+                width="43"
+                height="43"
+                class="vc-carousel__thumb"
+                loading="lazy"
+              >
+            {%- endif -%}
+            <span class="vc-carousel__title">{{ card_title }}</span>
+          </div>
+        </a>
+      {%- endfor -%}
+    {%- else -%}
+      {%- assign fallback_items = 'Nesting Coffee Table:/products/nesting-coffee-table|Lounge Chair:/products/lounge-chair|Modern Center Table:/products/modern-center-table|Modern Coffee Tables:/products/modern-coffee-tables|Coffee Table Set of 2:/products/coffee-table-set-of-2|Accent Chair:/products/accent-chair|Round Wall Mirror:/products/round-wall-mirror|Wooden Side Table:/products/wooden-side-table' | split: '|' -%}
+      {%- for entry in fallback_items -%}
+        {%- assign parts = entry | split: ':' -%}
+        {%- assign item_title = parts[0] -%}
+        {%- assign item_url = parts[1] -%}
+        {%- assign item_handle = item_title | handleize -%}
+        {%- assign item_product = all_products[item_handle] -%}
+        <a href="{{ item_product.url | default: item_url }}" class="vc-carousel__card">
+          {%- if item_product != blank and item_product.featured_image != blank -%}
+            <img
+              src="{{ item_product.featured_image | image_url: width: 700 }}"
+              alt="{{ item_title | escape }}"
+              width="343"
+              height="610"
+              class="vc-carousel__bg"
+              loading="eager"
+            >
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'vc-carousel__placeholder' }}
+          {%- endif -%}
+          <div class="vc-carousel__gradient"></div>
+          <div class="vc-carousel__info">
+            {%- if item_product != blank and item_product.featured_image != blank -%}
+              <img
+                src="{{ item_product.featured_image | image_url: width: 120 }}"
+                alt="{{ item_title | escape }}"
+                width="43"
+                height="43"
+                class="vc-carousel__thumb"
+                loading="lazy"
+              >
+            {%- endif -%}
+            <span class="vc-carousel__title">{{ item_title }}</span>
+          </div>
+        </a>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function () {
+    const track = document.getElementById('vc-carousel-{{ section.id }}');
+    if (!track) return;
+
+    let isDown = false;
+    let startX = 0;
+    let scrollLeft = 0;
+    let moved = false;
+
+    track.addEventListener('mousedown', (e) => {
+      isDown = true;
+      moved = false;
+      startX = e.pageX - track.offsetLeft;
+      scrollLeft = track.scrollLeft;
+      track.classList.add('is-dragging');
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isDown) return;
+      isDown = false;
+      track.classList.remove('is-dragging');
+    });
+
+    track.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - track.offsetLeft;
+      const walk = (x - startX) * 1.4;
+      if (Math.abs(walk) > 4) moved = true;
+      track.scrollLeft = scrollLeft - walk;
+    });
+
+    track.addEventListener('click', (e) => {
+      if (moved) {
+        e.preventDefault();
+        moved = false;
+      }
+    });
+
+    track.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        const canScroll = track.scrollWidth > track.clientWidth;
+        if (!canScroll) return;
+        e.preventDefault();
+        track.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product Carousel",
+  "settings": [
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Products (auto-generate cards)",
+      "limit": 16
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection (fallback if no products selected)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Product Card",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom lifestyle image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Custom title"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Carousel"
+    }
+  ]
+}
+{% endschema %}

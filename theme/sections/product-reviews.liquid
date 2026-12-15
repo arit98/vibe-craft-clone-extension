@@ -1,0 +1,75 @@
+<section class="product-reviews">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">{{ section.settings.heading }}</h2>
+        <p class="section-subtitle">4.8 out of 5 based on verified buyer reviews</p>
+      </div>
+    </div>
+
+    <div class="product-reviews__grid">
+      {%- for block in section.blocks -%}
+        <div class="trust-review-card" {{ block.shopify_attributes }}>
+          <div class="trust-review-card__stars">★★★★★</div>
+          <p class="trust-review-card__quote">"{{ block.settings.quote }}"</p>
+          <div class="trust-review-card__author">
+            <strong>{{ block.settings.author }}</strong>
+            <span>Verified Buyer</span>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .product-reviews {
+    padding: 56px 0;
+    background-color: var(--color-bg-warm);
+    border-top: 1px solid var(--color-border);
+  }
+  .product-reviews__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 991px) {
+    .product-reviews__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Customer Reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Customer Reviews"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Review text", "default": "Exceeded expectations! Looks great in our living room." },
+        { "type": "text", "id": "author", "label": "Author", "default": "Meera K." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customer Reviews",
+      "blocks": [
+        { "type": "review", "settings": { "quote": "Exceeded expectations! The finish and detailing look truly premium.", "author": "Meera K." } },
+        { "type": "review", "settings": { "quote": "Delivered on time with zero damage. Worth every rupee.", "author": "Siddharth V." } },
+        { "type": "review", "settings": { "quote": "Matched our interior palette perfectly. Highly recommended!", "author": "Kavita R." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

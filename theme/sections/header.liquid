@@ -1,0 +1,824 @@
+<style>
+  #shopify-section-{{ section.id }} {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .vc-header {
+    background-color: #19391f;
+    color: #ffffff;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  .vc-header__inner {
+    width: 100%;
+    max-width: 1902px;
+    margin: 0 auto;
+    padding: 0 36px;
+    height: 86px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    box-sizing: border-box;
+  }
+
+  /* Mobile hamburger (pure CSS) */
+  .vc-header__mobile-menu {
+    display: none;
+  }
+
+  .vc-header__mobile-toggle {
+    list-style: none;
+    cursor: pointer;
+    color: #ffffff;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .vc-header__mobile-toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Left: Brand Logo */
+  .vc-header__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .vc-header__logo-mark {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .vc-header__logo-text {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 38px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: #ffffff;
+  }
+
+  /* Center: Navigation */
+  .vc-header__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+  }
+
+  .vc-header__nav-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 22px;
+    flex-wrap: nowrap;
+    height: 100%;
+  }
+
+  .vc-header__nav-item {
+    position: static;
+    flex-shrink: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  .vc-header__nav-link {
+    display: inline-flex;
+    align-items: center;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .vc-header__nav-link:hover {
+    font-weight: bold;
+    text-underline-offset: 5px;
+  }
+
+  /* NEW ARRIVAL dashed border */
+  .vc-header__nav-link--boxed {
+    border: 1px dashed rgba(255, 255, 255, 0.85);
+    padding: 5px 10px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .vc-header__nav-link--boxed:hover {
+    text-decoration: none;
+    border-color: #ffffff;
+  }
+
+  /* Gifts decorative italic/script style */
+  .vc-header__nav-link--gifts {
+    position: relative;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1;
+    padding-top: 8px;
+  }
+
+  .vc-header__gifts-bow {
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22px;
+    height: 14px;
+    pointer-events: none;
+  }
+
+  /* Mega Menu Dropdown */
+  .vc-mega-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background-color: #ffffff;
+    color: #1f2937;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.12);
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 28px 0 32px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    pointer-events: none;
+    z-index: 49;
+  }
+
+  .vc-header__nav-item:hover .vc-mega-menu,
+  .vc-header__nav-item:focus-within .vc-mega-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .vc-mega-menu__inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .vc-mega-menu__grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 22px 24px;
+  }
+
+  .vc-mega-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #1f2937;
+    text-align: center;
+    transition: transform 0.16s ease;
+  }
+
+  .vc-mega-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .vc-mega-card__media {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #f3f4f6;
+    margin-bottom: 8px;
+  }
+
+  .vc-mega-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .vc-mega-card__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 8px;
+  }
+
+  .vc-mega-card__title {
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #1f2937;
+  }
+
+  /* Right: Action Icons */
+  .vc-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+
+  .vc-header__icon-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 2px;
+  }
+
+  .vc-header__drawer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background-color: #19391f;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 16px 24px 24px;
+    z-index: 48;
+  }
+
+  .vc-header__drawer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .vc-header__drawer-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    display: inline-block;
+    padding: 4px 0;
+  }
+
+  @media (max-width: 1720px) {
+    .vc-header__inner {
+      padding: 0 28px;
+      gap: 18px;
+    }
+    .vc-header__nav-list {
+      gap: 16px;
+    }
+    .vc-header__nav-link {
+      font-size: 14.5px;
+    }
+    .vc-header__nav-link--boxed {
+      font-size: 13.5px;
+      padding: 4px 8px;
+    }
+    .vc-header__nav-link--gifts {
+      font-size: 26px;
+    }
+    .vc-header__logo-text {
+      font-size: 32px;
+    }
+  }
+
+  @media (max-width: 1480px) {
+    .vc-header__inner {
+      padding: 0 20px;
+      gap: 12px;
+    }
+    .vc-header__nav-list {
+      gap: 11px;
+    }
+    .vc-header__nav-link {
+      font-size: 13px;
+    }
+    .vc-header__nav-link--boxed {
+      font-size: 12px;
+      padding: 4px 7px;
+    }
+    .vc-header__nav-link--gifts {
+      font-size: 22px;
+    }
+    .vc-header__logo-mark {
+      width: 26px;
+      height: 26px;
+    }
+    .vc-header__logo-text {
+      font-size: 28px;
+    }
+    .vc-header__actions {
+      gap: 14px;
+    }
+  }
+
+  @media (max-width: 1279px) {
+    .vc-header__inner {
+      padding: 0 16px;
+      gap: 10px;
+    }
+    .vc-header__nav-list {
+      gap: 8px;
+    }
+    .vc-header__nav-link {
+      font-size: 11.5px;
+    }
+    .vc-header__nav-link--boxed {
+      font-size: 10.5px;
+      padding: 3px 6px;
+    }
+    .vc-header__nav-link--gifts {
+      font-size: 18px;
+    }
+    .vc-header__logo-mark {
+      width: 22px;
+      height: 22px;
+    }
+    .vc-header__logo-text {
+      font-size: 23px;
+    }
+    .vc-header__actions {
+      gap: 10px;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .vc-header__inner {
+      padding: 0 16px;
+      height: 64px;
+    }
+    .vc-header__mobile-menu {
+      display: block;
+    }
+    .vc-header__nav {
+      display: none;
+    }
+    .vc-header__logo-mark {
+      width: 26px;
+      height: 26px;
+    }
+    .vc-header__logo-text {
+      font-size: 26px;
+    }
+    .vc-header__actions {
+      gap: 14px;
+    }
+  }
+</style>
+
+<header class="vc-header" role="banner">
+  <div class="vc-header__inner">
+    <details class="vc-header__mobile-menu">
+      <summary class="vc-header__mobile-toggle" aria-label="Open menu">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        >
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </summary>
+      <div class="vc-header__drawer">
+        <ul class="vc-header__drawer-list">
+          <li><a href="/collections/paintings" class="vc-header__drawer-link">Paintings</a></li>
+          <li><a href="/collections/decor-by-art" class="vc-header__drawer-link">Decor By Art</a></li>
+          <li><a href="/collections/tables" class="vc-header__drawer-link">Tables</a></li>
+          <li><a href="/collections/mirrors" class="vc-header__drawer-link">Mirrors</a></li>
+          <li><a href="/collections/new-arrival" class="vc-header__drawer-link">NEW ARRIVAL</a></li>
+          <li><a href="/collections/chairs" class="vc-header__drawer-link">Chairs</a></li>
+          <li><a href="/collections/wall-clocks" class="vc-header__drawer-link">Wall Clocks</a></li>
+          <li><a href="/collections/lamps" class="vc-header__drawer-link">Lamps</a></li>
+          <li><a href="/collections/wall-shelf" class="vc-header__drawer-link">Wall Shelf</a></li>
+          <li><a href="/collections/lighting" class="vc-header__drawer-link">Lighting</a></li>
+          <li><a href="/collections/pooja-essentials" class="vc-header__drawer-link">Pooja Essentials</a></li>
+          <li><a href="/collections/gifts" class="vc-header__drawer-link">Gifts</a></li>
+        </ul>
+      </div>
+    </details>
+
+    <a
+      href="{{ routes.root_url }}"
+      class="vc-header__logo"
+      aria-label="{{ shop.name | default: 'vibecrafts' | escape }}"
+    >
+      {%- if section.settings.logo != blank -%}
+        {{
+          section.settings.logo
+          | image_url: width: 320
+          | image_tag: alt: shop.name, style: 'max-height: 40px; width: auto; display: block;'
+        }}
+      {%- else -%}
+        <svg class="vc-header__logo-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <g transform="rotate(45 16 16)" stroke="currentColor" stroke-width="1.7">
+            <rect x="6" y="6" width="9" height="9" />
+            <rect x="17" y="6" width="9" height="9" />
+            <rect x="6" y="17" width="9" height="9" />
+            <rect x="17" y="17" width="9" height="9" />
+          </g>
+        </svg>
+        <span class="vc-header__logo-text">vibecrafts</span>
+      {%- endif -%}
+    </a>
+
+    <nav class="vc-header__nav" aria-label="Main navigation">
+      <ul class="vc-header__nav-list">
+        {%- assign header_collections = section.settings.collections -%}
+        {%- assign main_menu = linklists[section.settings.menu] -%}
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            {%- assign col = collections[block.settings.collection] -%}
+            {%- assign nav_label = block.settings.label | default: col.title | default: 'Collection' -%}
+            <li class="vc-header__nav-item" {{ block.shopify_attributes }}>
+              <a
+                href="{{ col.url | default: '/collections/all' }}"
+                class="vc-header__nav-link"
+                {% if block.settings.custom_css != blank %}
+                  style="{{ block.settings.custom_css | escape }}"
+                {% endif %}
+              >
+                {%- if block.settings.image != blank -%}
+                  {{
+                    block.settings.image
+                    | image_url: width: 120
+                    | image_tag: alt: nav_label, style: 'height: 24px; width: auto; vertical-align: middle;'
+                  }}
+                {%- else -%}
+                  {{- nav_label | escape -}}
+                {%- endif -%}
+              </a>
+              {%- if col != blank and col.products.size > 0 -%}
+                <div class="vc-mega-menu" aria-label="{{ nav_label | escape }} products">
+                  <div class="vc-mega-menu__inner">
+                    <div class="vc-mega-menu__grid">
+                      {%- for prod in col.products -%}
+                        <a href="{{ prod.url }}" class="vc-mega-card">
+                          <div class="vc-mega-card__media">
+                            {%- if prod.featured_image != blank -%}
+                              {{
+                                prod.featured_image
+                                | image_url: width: 320
+                                | image_tag: alt: prod.title, loading: 'lazy'
+                              }}
+                            {%- else -%}
+                              <div class="vc-mega-card__placeholder">{{ prod.title | escape }}</div>
+                            {%- endif -%}
+                          </div>
+                          <span class="vc-mega-card__title">{{ prod.title | escape }}</span>
+                        </a>
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                </div>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        {%- elsif header_collections != blank and header_collections.size > 0 -%}
+          {%- for col in header_collections -%}
+            <li class="vc-header__nav-item">
+              <a href="{{ col.url }}" class="vc-header__nav-link">{{ col.title | escape }}</a>
+              {%- if col.products.size > 0 -%}
+                <div class="vc-mega-menu" aria-label="{{ col.title | escape }} products">
+                  <div class="vc-mega-menu__inner">
+                    <div class="vc-mega-menu__grid">
+                      {%- for prod in col.products -%}
+                        <a href="{{ prod.url }}" class="vc-mega-card">
+                          <div class="vc-mega-card__media">
+                            {%- if prod.featured_image != blank -%}
+                              {{
+                                prod.featured_image
+                                | image_url: width: 320
+                                | image_tag: alt: prod.title, loading: 'lazy'
+                              }}
+                            {%- else -%}
+                              <div class="vc-mega-card__placeholder">{{ prod.title | escape }}</div>
+                            {%- endif -%}
+                          </div>
+                          <span class="vc-mega-card__title">{{ prod.title | escape }}</span>
+                        </a>
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                </div>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        {%- elsif main_menu != blank and main_menu.links.size > 0 -%}
+          {%- for link in main_menu.links -%}
+            {%- assign link_title_down = link.title | strip | downcase -%}
+            {%- assign is_new_arrival = false -%}
+            {%- if link_title_down == 'new arrival' or link_title_down == 'new arrivals' -%}
+              {%- assign is_new_arrival = true -%}
+            {%- endif -%}
+            {%- assign is_gifts = false -%}
+            {%- if link_title_down == 'gifts' or link_title_down == 'gift' -%}
+              {%- assign is_gifts = true -%}
+            {%- endif -%}
+            <li class="vc-header__nav-item">
+              <a
+                href="{{ link.url }}"
+                class="vc-header__nav-link{% if is_new_arrival %} vc-header__nav-link--boxed{% elsif is_gifts %} vc-header__nav-link--gifts{% endif %}"
+              >
+                {%- if is_gifts -%}
+                  <svg
+                    class="vc-header__gifts-bow"
+                    viewBox="0 0 24 14"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 11C9.5 6.5 4.5 4 3 6.5C1.8 8.5 5 11.5 12 11Z" />
+                    <path d="M12 11C14.5 6.5 19.5 4 21 6.5C22.2 8.5 19 11.5 12 11Z" />
+                    <path d="M12 11L9 13.5M12 11L15 13.5" />
+                  </svg>
+                {%- endif -%}
+                {{- link.title | escape -}}
+              </a>
+              {%- if link.links.size > 0 -%}
+                <div class="vc-mega-menu" aria-label="{{ link.title | escape }} categories">
+                  <div class="vc-mega-menu__inner">
+                    <div class="vc-mega-menu__grid">
+                      {%- for sub_link in link.links -%}
+                        {%- assign sub_obj = sub_link.object -%}
+                        {%- assign sub_img = sub_obj.image | default: sub_obj.featured_image -%}
+                        <a href="{{ sub_link.url }}" class="vc-mega-card">
+                          <div class="vc-mega-card__media">
+                            {%- if sub_img != blank -%}
+                              {{ sub_img | image_url: width: 320 | image_tag: alt: sub_link.title, loading: 'lazy' }}
+                            {%- else -%}
+                              <div class="vc-mega-card__placeholder">{{ sub_link.title | escape }}</div>
+                            {%- endif -%}
+                          </div>
+                          <span class="vc-mega-card__title">{{ sub_link.title | escape }}</span>
+                        </a>
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                </div>
+              {%- elsif link.type == 'collection_link' and link.object.products.size > 0 -%}
+                <div class="vc-mega-menu" aria-label="{{ link.title | escape }} products">
+                  <div class="vc-mega-menu__inner">
+                    <div class="vc-mega-menu__grid">
+                      {%- for prod in link.object.products limit: 8 -%}
+                        <a href="{{ prod.url }}" class="vc-mega-card">
+                          <div class="vc-mega-card__media">
+                            {%- if prod.featured_image != blank -%}
+                              {{
+                                prod.featured_image
+                                | image_url: width: 320
+                                | image_tag: alt: prod.title, loading: 'lazy'
+                              }}
+                            {%- else -%}
+                              <div class="vc-mega-card__placeholder">{{ prod.title | escape }}</div>
+                            {%- endif -%}
+                          </div>
+                          <span class="vc-mega-card__title">{{ prod.title | escape }}</span>
+                        </a>
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                </div>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          <li class="vc-header__nav-item">
+            <a href="/collections/paintings" class="vc-header__nav-link">Paintings</a>
+            <div class="vc-mega-menu" aria-label="Paintings categories">
+              <div class="vc-mega-menu__inner">
+                <div class="vc-mega-menu__grid">
+                  {%- assign default_paintings = 'Horses Paintings|Buddha Paintings|Radha Krishna Paintings|Canvas Paintings|Wall Paintings|Islamic Paintings|Abstract Paintings|Living Room Paintings|Nature Paintings|Ganesha Paintings|Animal Paintings|Birds Paintings|Bedroom Paintings|Office Paintings|Shiva Paintings|Jesus Paintings'
+                    | split: '|'
+                  -%}
+                  {%- for item in default_paintings -%}
+                    {%- assign item_handle = item | handleize -%}
+                    {%- assign item_collection = collections[item_handle] -%}
+                    <a href="/collections/{{ item_handle }}" class="vc-mega-card">
+                      <div class="vc-mega-card__media">
+                        {%- if item_collection != blank and item_collection.image != blank -%}
+                          {{ item_collection.image | image_url: width: 320 | image_tag: alt: item, loading: 'lazy' }}
+                        {%- elsif item_collection != blank and item_collection.featured_image != blank -%}
+                          {{
+                            item_collection.featured_image
+                            | image_url: width: 320
+                            | image_tag: alt: item, loading: 'lazy'
+                          }}
+                        {%- else -%}
+                          <div class="vc-mega-card__placeholder">{{ item }}</div>
+                        {%- endif -%}
+                      </div>
+                      <span class="vc-mega-card__title">{{ item }}</span>
+                    </a>
+                  {%- endfor -%}
+                </div>
+              </div>
+            </div>
+          </li>
+          {%- assign mega_menus = 'Decor By Art:decor-by-art:Metal Wall Art,Canvas Wall Art,Wooden Wall Art,3D Wall Art,Mandala Art,Macrame Art,Ceramic Art,Abstract Decor|Tables:tables:Coffee Tables,Side Tables,Console Tables,Nesting Tables,Dining Tables,Bedside Tables,Study Tables,Accent Tables|Mirrors:mirrors:Wall Mirrors,Round Mirrors,Full Length Mirrors,Decorative Mirrors,Wooden Frame Mirrors,Metal Frame Mirrors,LED Mirrors,Vanity Mirrors|NEW ARRIVAL:new-arrival:Latest Paintings,New Wall Art,New Tables,New Mirrors,New Lamps,New Wall Clocks,New Chairs,New Lighting|Chairs:chairs:Accent Chairs,Lounge Chairs,Dining Chairs,Armchairs,Rocking Chairs,Study Chairs,Bar Stools,Poufs & Ottomans|Wall Clocks:wall-clocks:Metal Wall Clocks,Wooden Wall Clocks,Pendulum Clocks,Oversized Clocks,Modern Clocks,Vintage Clocks,Silent Sweep Clocks,Living Room Clocks|Lamps:lamps:Table Lamps,Floor Lamps,Bedside Lamps,Tripod Lamps,Ceramic Lamps,Study Lamps,Crystal Lamps,Fabric Shade Lamps|Wall Shelf:wall-shelf:Floating Shelves,Corner Shelves,Wooden Wall Shelves,Metal Wall Shelves,Book Shelves,Display Racks,Key Holders,Plant Shelves|Lighting:lighting:Chandeliers,Pendant Lights,Wall Sconces,Ceiling Lights,Fairy Lights,Outdoor Lights,Track Lighting,Spotlights|Pooja Essentials:pooja-essentials:Pooja Mandir,Brass Diyas,Incense Holders,Pooja Thali,Idols & Statues,Urli Bowls,Torans & Hangings,Camphor Diffusers'
+            | split: '|'
+          -%}
+          {%- for menu_entry in mega_menus -%}
+            {%- assign entry_parts = menu_entry | split: ':' -%}
+            {%- assign menu_label = entry_parts[0] -%}
+            {%- assign menu_handle = entry_parts[1] -%}
+            {%- assign sub_items = entry_parts[2] | split: ',' -%}
+            <li class="vc-header__nav-item">
+              <a
+                href="/collections/{{ menu_handle }}"
+                class="vc-header__nav-link{% if menu_label == 'NEW ARRIVAL' %} vc-header__nav-link--boxed{% endif %}"
+              >
+                {{- menu_label -}}
+              </a>
+              {%- unless menu_label == 'NEW ARRIVAL' -%}
+                <div class="vc-mega-menu" aria-label="{{ menu_label }} categories">
+                  <div class="vc-mega-menu__inner">
+                    <div class="vc-mega-menu__grid">
+                      {%- for sub in sub_items -%}
+                        {%- assign sub_handle = sub | handleize -%}
+                        {%- assign sub_collection = collections[sub_handle] -%}
+                        <a href="/collections/{{ sub_handle }}" class="vc-mega-card">
+                          <div class="vc-mega-card__media">
+                            {%- if sub_collection != blank and sub_collection.image != blank -%}
+                              {{ sub_collection.image | image_url: width: 320 | image_tag: alt: sub, loading: 'lazy' }}
+                            {%- elsif sub_collection != blank and sub_collection.featured_image != blank -%}
+                              {{
+                                sub_collection.featured_image
+                                | image_url: width: 320
+                                | image_tag: alt: sub, loading: 'lazy'
+                              }}
+                            {%- else -%}
+                              <div class="vc-mega-card__placeholder">{{ sub }}</div>
+                            {%- endif -%}
+                          </div>
+                          <span class="vc-mega-card__title">{{ sub }}</span>
+                        </a>
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                </div>
+              {%- endunless -%}
+            </li>
+          {%- endfor -%}
+          <li class="vc-header__nav-item">
+            <a href="/collections/gifts" class="vc-header__nav-link vc-header__nav-link--gifts">
+              <svg
+                class="vc-header__gifts-bow"
+                viewBox="0 0 24 14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                aria-hidden="true"
+              >
+                <path d="M12 11C9.5 6.5 4.5 4 3 6.5C1.8 8.5 5 11.5 12 11Z" />
+                <path d="M12 11C14.5 6.5 19.5 4 21 6.5C22.2 8.5 19 11.5 12 11Z" />
+                <path d="M12 11L9 13.5M12 11L15 13.5" />
+              </svg>
+              Gifts
+            </a>
+          </li>
+        {%- endif -%}
+      </ul>
+    </nav>
+
+    <div class="vc-header__actions">
+      <a href="{{ routes.account_url }}" class="vc-header__icon-btn" aria-label="Account">
+        <svg width="24" height="24" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg" id="svgkp">
+          <path id="kpthndr" d="M22.9129 12.935L13.7571 23.0474C13.5348 23.2929 13.1284 23.1084 13.1669 22.7794L14.0816 14.9731H10.6991C10.4034 14.9731 10.2484 14.6219 10.4478 14.4035L20.3133 3.59739C20.5589 3.32834 20.9984 3.58134 20.8891 3.92887L18.2354 12.3664H22.6607C22.9557 12.3664 23.1109 12.7163 22.9129 12.935Z" fill="#FEA203"></path>
+          <path id="svgkp-path" fill-rule="evenodd" clip-rule="evenodd" d="M16.6079 5.35819C16.4805 5.1933 16.3421 5.03582 16.1932 4.8869C15.2702 3.96387 14.0183 3.44531 12.7129 3.44531C11.4075 3.44531 10.1556 3.96387 9.2326 4.8869C8.30957 5.80993 7.79102 7.06183 7.79102 8.36719C7.79102 9.67255 8.30957 10.9244 9.2326 11.8475C9.48368 12.0986 9.75909 12.3197 10.0533 12.5086L11.0235 11.4503C10.7335 11.2914 10.4649 11.0911 10.227 10.8531C9.56766 10.1938 9.19727 9.29959 9.19727 8.36719C9.19727 7.43479 9.56766 6.54057 10.227 5.88127C10.8863 5.22196 11.7805 4.85156 12.7129 4.85156C13.6453 4.85156 14.5395 5.22196 15.1988 5.88127C15.3636 6.04604 15.5103 6.22549 15.6377 6.41654L16.6079 5.35819ZM20.6413 18.6497L19.6746 19.7132C20.1676 20.4122 20.4473 21.2264 20.4473 22.0781V23.8359C20.4473 24.2243 20.7621 24.5391 21.1504 24.5391C21.5387 24.5391 21.8535 24.2243 21.8535 23.8359V22.0781C21.8535 20.7863 21.4016 19.6103 20.6413 18.6497ZM12.3111 17.5078H10.3026C7.27113 17.5078 4.97852 19.6394 4.97852 22.0781V23.8359C4.97852 24.2243 4.66372 24.5391 4.27539 24.5391C3.88707 24.5391 3.57227 24.2243 3.57227 23.8359V22.0781C3.57227 18.6922 6.67684 16.1016 10.3026 16.1016H12.4885L12.3111 17.5078Z" fill="currentColor" stroke="currentColor"></path>
+        </svg>
+      </a>
+
+      <a href="{{ routes.search_url }}" class="vc-header__icon-btn" aria-label="Search">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="21" y2="21" />
+        </svg>
+      </a>
+
+      <a href="{{ routes.cart_url }}" class="vc-header__icon-btn" aria-label="Cart">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 4H5.5L7.6 14.5H18.5L20.5 7H6.2" />
+          <circle cx="9" cy="19" r="1.4" fill="currentColor" stroke="none" />
+          <circle cx="17.5" cy="19" r="1.4" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "collection_list",
+      "id": "collections",
+      "label": "Collections (auto-generate nav + product dropdowns)",
+      "limit": 12
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu (fallback)",
+      "default": "main-menu"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image (optional)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#1b3b1e"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_item",
+      "name": "Collection Nav Item",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Custom name (defaults to collection title)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Button image / icon (optional)"
+        },
+        {
+          "type": "textarea",
+          "id": "custom_css",
+          "label": "Custom button CSS",
+          "info": "Inline CSS for this button (e.g. border: 1px dashed #fff; padding: 5px 10px;)"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,20 @@
+{
+  "general": {
+    "search": {
+      "placeholder": "Search for wall art, mirrors, lamps..."
+    }
+  },
+  "accessibility": {
+    "skip_to_text": "Skip to content"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "buy_now": "Buy It Now",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "save": "Save"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "current": {
+    "color_primary": "#0e3d22",
+    "color_primary_hover": "#0a2d1a",
+    "color_accent": "#c5a059",
+    "color_bg": "#ffffff",
+    "color_bg_warm": "#faf8f4",
+    "color_text": "#1a1a1a",
+    "color_text_muted": "#666666",
+    "color_border": "#e8e4df",
+    "color_sale": "#b91c1c"
+  }
+}

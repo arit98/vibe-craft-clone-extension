@@ -1,0 +1,39 @@
+<style>
+  .vc-hero-banner {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    line-height: 0;
+  }
+
+  .vc-hero-banner__img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+</style>
+
+<section class="vc-hero-banner" aria-label="Hero Banner">
+  {%- if section.settings.image != blank -%}
+    {{ section.settings.image | image_url: width: 1920 | image_tag: alt: 'Hero Banner', class: 'vc-hero-banner__img', loading: 'eager' }}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Banner image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

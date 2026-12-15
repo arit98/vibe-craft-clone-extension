@@ -1,0 +1,297 @@
+{%- liquid
+  assign heading = section.settings.heading | default: 'Happy Customers'
+  assign bg_color = section.settings.bg_color | default: '#cfc9c2'
+-%}
+
+<style>
+  #vc-hc-{{ section.id }} {
+    background-color: {{ bg_color }};
+    width: 100%;
+    padding: 36px 40px 44px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  #vc-hc-{{ section.id }} .vc-hc__heading {
+    margin: 0 0 20px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.2;
+  }
+
+  #vc-hc-{{ section.id }} .vc-hc__track {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 14px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #vc-hc-{{ section.id }} .vc-hc__track::-webkit-scrollbar {
+    height: 10px;
+  }
+
+  #vc-hc-{{ section.id }} .vc-hc__track::-webkit-scrollbar-track {
+    background: #ffffff;
+    border-radius: 999px;
+  }
+
+  #vc-hc-{{ section.id }} .vc-hc__track::-webkit-scrollbar-thumb {
+    background: #9ca3af;
+    border-radius: 999px;
+  }
+
+  #vc-hc-{{ section.id }} .vc-hc__card {
+    flex: 0 0 390px;
+    background-color: #ffffff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    scroll-snap-align: start;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  #vc-hc-{{ section.id }} .vc-hc__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  #vc-hc-{{ section.id }} .vc-hc__author {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  #vc-hc-{{ section.id }} .vc-hc__stars {
+    margin: 4px 0 8px;
+    font-size: 12px;
+    color: #111827;
+    letter-spacing: 1px;
+  }
+
+  #vc-hc-{{ section.id }} .vc-hc__title {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.3;
+  }
+
+  #vc-hc-{{ section.id }} .vc-hc__quote {
+    margin: 0;
+    font-size: 12.5px;
+    color: #374151;
+    line-height: 1.45;
+  }
+
+  #vc-hc-{{ section.id }} .vc-hc__photo {
+    flex: 0 0 88px;
+    width: 88px;
+    height: 66px;
+    object-fit: cover;
+    display: block;
+    background-color: #f3f4f6;
+  }
+
+  #vc-hc-{{ section.id }} .vc-hc__product {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid #f3f4f6;
+    text-decoration: none;
+    color: #374151;
+  }
+
+  #vc-hc-{{ section.id }} .vc-hc__product:hover .vc-hc__product-title {
+    text-decoration: underline;
+  }
+
+  #vc-hc-{{ section.id }} .vc-hc__product-img {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 36px;
+    object-fit: cover;
+    display: block;
+    background-color: #f3f4f6;
+  }
+
+  #vc-hc-{{ section.id }} .vc-hc__product-title {
+    font-size: 11.5px;
+    color: #374151;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @media (max-width: 767px) {
+    #vc-hc-{{ section.id }} {
+      padding: 24px 16px 32px;
+    }
+    #vc-hc-{{ section.id }} .vc-hc__card {
+      flex: 0 0 300px;
+      padding: 16px;
+    }
+  }
+</style>
+
+<section id="vc-hc-{{ section.id }}" aria-label="{{ heading | escape }}">
+  {%- if heading != blank -%}
+    <h2 class="vc-hc__heading">{{ heading | escape }}</h2>
+  {%- endif -%}
+
+  <div class="vc-hc__track">
+    {%- for block in section.blocks -%}
+      {%- assign prod = block.settings.product -%}
+      {%- assign stars = block.settings.rating | default: 5 -%}
+      <article class="vc-hc__card" {{ block.shopify_attributes }}>
+        <div class="vc-hc__top">
+          <div>
+            {%- if block.settings.author != blank -%}
+              <h3 class="vc-hc__author">{{ block.settings.author | escape }}</h3>
+            {%- endif -%}
+            <div class="vc-hc__stars" aria-label="{{ stars }} out of 5 stars">
+              {%- for i in (1..stars) -%}&#9733;{%- endfor -%}
+            </div>
+            {%- if block.settings.review_title != blank -%}
+              <p class="vc-hc__title">{{ block.settings.review_title | escape }}</p>
+            {%- endif -%}
+            {%- if block.settings.quote != blank -%}
+              <p class="vc-hc__quote">{{ block.settings.quote | escape }}</p>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.customer_photo != blank -%}
+            <img
+              src="{{ block.settings.customer_photo | image_url: width: 240 }}"
+              alt="{{ block.settings.author | escape }}"
+              width="88"
+              height="66"
+              class="vc-hc__photo"
+              loading="lazy"
+            >
+          {%- endif -%}
+        </div>
+
+        {%- if prod != blank -%}
+          <a href="{{ prod.url }}" class="vc-hc__product">
+            {%- if prod.featured_image != blank -%}
+              <img
+                src="{{ prod.featured_image | image_url: width: 120 }}"
+                alt="{{ prod.title | escape }}"
+                width="44"
+                height="36"
+                class="vc-hc__product-img"
+                loading="lazy"
+              >
+            {%- endif -%}
+            <span class="vc-hc__product-title">{{ prod.title | escape }}</span>
+          </a>
+        {%- endif -%}
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Happy Customers",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Happy Customers"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#cfc9c2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Customer Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Customer name",
+          "default": "Vir Kapoor"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Star rating",
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "review_title",
+          "label": "Review headline",
+          "default": "Perfect console and I love this"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Review text",
+          "default": "Happy with the purchase. Packaging was good and value for money."
+        },
+        {
+          "type": "image_picker",
+          "id": "customer_photo",
+          "label": "Customer photo"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Reviewed product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Happy Customers",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "author": "Vir Kapoor",
+            "review_title": "perfect console and I love this",
+            "quote": "Happy with the purchase. Packaging was good and Value for money."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author": "Rohan Verma",
+            "review_title": "So happy with it",
+            "quote": "It looks absolutely amazing, and I must say, I am truly impressed with the overall outcome."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author": "Ananya Rathi",
+            "review_title": "Love it! Just perfect!",
+            "quote": "This is a fantastic product with exceptional quality! I'm truly impressed with its durability"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

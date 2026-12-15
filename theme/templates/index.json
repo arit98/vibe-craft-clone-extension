@@ -1,0 +1,77 @@
+{
+  "sections": {
+    "hero_banner": {
+      "type": "hero-banner",
+      "settings": {}
+    },
+    "trending_categories": {
+      "type": "trending-categories",
+      "blocks": {
+        "tc_1": {
+          "type": "card",
+          "settings": {
+            "title": "Canvas Wall Art"
+          }
+        },
+        "tc_2": {
+          "type": "card",
+          "settings": {
+            "title": "LED Mirrors"
+          }
+        },
+        "tc_3": {
+          "type": "card",
+          "settings": {
+            "title": "Console Tables"
+          }
+        },
+        "tc_4": {
+          "type": "card",
+          "settings": {
+            "title": "Designer Lamps"
+          }
+        },
+        "tc_5": {
+          "type": "card",
+          "settings": {
+            "title": "Accent Chairs"
+          }
+        }
+      },
+      "block_order": [
+        "tc_1",
+        "tc_2",
+        "tc_3",
+        "tc_4",
+        "tc_5"
+      ],
+      "settings": {}
+    },
+    "tables_products": {
+      "type": "tables-products",
+      "settings": {}
+    },
+    "bestsellers": {
+      "type": "collection-carousel",
+      "settings": {
+        "heading": "Bestsellers",
+        "subtitle": "Most-loved pieces by our customers",
+        "products_limit": 8,
+        "show_view_all": true,
+        "view_all_label": "View All",
+        "warm_bg": true
+      }
+    },
+    "mirrors_banner": {
+      "type": "mirrors-banner",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero_banner",
+    "trending_categories",
+    "tables_products",
+    "bestsellers",
+    "mirrors_banner"
+  ]
+}

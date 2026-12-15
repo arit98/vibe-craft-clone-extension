@@ -1,0 +1,925 @@
+<style>
+  .vc-tables {
+    background-color: #ffffff;
+    width: 100%;
+    padding: 40px 0 48px;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  .vc-tables__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 60px;
+    margin-bottom: 24px;
+  }
+
+  .vc-tables__heading {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 700;
+    color: #1f2937;
+    line-height: 1.2;
+  }
+
+  .vc-tables__view-all {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1f2937;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* Category Navigation */
+  .vc-tables__tabs-wrap {
+    position: relative;
+    padding: 0 60px;
+    margin-bottom: 28px;
+  }
+
+  .vc-tables__tabs-wrap::after {
+    content: "";
+    position: absolute;
+    left: 60px;
+    right: 60px;
+    bottom: 0;
+    height: 1px;
+    background-color: #19391F;
+    z-index: 1;
+  }
+
+  .vc-tables__tabs {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: relative;
+    z-index: 2;
+  }
+
+  .vc-tables__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vc-tables__tab {
+    flex: 0 0 auto;
+    min-width: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+    padding: 10px 14px 14px;
+    cursor: pointer;
+    color: #6b7280;
+    transition: color 0.15s ease;
+  }
+
+  .vc-tables__tab.is-active {
+    background-color: #ffffff;
+    border-color: #19391F;
+    color: #19391F;
+    padding-top: 14px;
+    padding-bottom: 16px;
+  }
+
+  .vc-tables__tab-img {
+    width: 120px;
+    height: 115px;
+    object-fit: contain;
+    display: block;
+    margin-bottom: 10px;
+    pointer-events: none;
+  }
+
+  .vc-tables__tab-placeholder {
+    width: 120px;
+    height: 115px;
+    border-radius: 10px;
+    background-color: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .vc-tables__tab-label {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .vc-tables__tab.is-active .vc-tables__tab-label {
+    font-weight: 700;
+    color: #19391F;
+  }
+
+  /* Product Carousel */
+  .vc-tables__panel {
+    display: none;
+  }
+
+  .vc-tables__panel.is-active {
+    display: block;
+  }
+
+  .vc-tables__track {
+    display: flex;
+    gap: 24px;
+    padding: 0 60px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    cursor: grab;
+    user-select: none;
+  }
+
+  .vc-tables__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vc-tables__track.is-dragging {
+    cursor: grabbing;
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+
+  .vc-tables__card {
+    flex: 0 0 367px;
+    height: 475px;
+    border-radius: 19px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    scroll-snap-align: start;
+    box-sizing: border-box;
+  }
+
+  .vc-tables__media {
+    position: relative;
+    width: 100%;
+    height: 370px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+  .vc-tables__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+
+  .vc-tables__rating {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    background-color: rgba(243, 244, 246, 0.94);
+    color: #1f2937;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 1;
+  }
+
+  .vc-tables__rating-star {
+    color: #15803d;
+    font-size: 12px;
+  }
+
+  .vc-tables__rating-sep {
+    color: #9ca3af;
+    font-weight: 400;
+  }
+
+  .vc-tables__delivery {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    background-color: #ffffff;
+    color: #111827;
+    border-radius: 8px;
+    padding: 5px 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  }
+
+  .vc-tables__delivery-text {
+    display: flex;
+    flex-direction: column;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: #111827;
+  }
+
+  .vc-tables__body {
+    padding: 16px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .vc-tables__title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    color: #1f2937;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .vc-tables__prices {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .vc-tables__price {
+    font-size: 17px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .vc-tables__compare {
+    font-size: 14px;
+    font-weight: 400;
+    color: #9ca3af;
+    text-decoration: line-through;
+  }
+
+  @media (max-width: 1279px) {
+    .vc-tables__header,
+    .vc-tables__tabs-wrap,
+    .vc-tables__track {
+      padding-left: 28px;
+      padding-right: 28px;
+    }
+    .vc-tables__tabs-wrap::after {
+      left: 28px;
+      right: 28px;
+    }
+    .vc-tables__card {
+      flex: 0 0 340px;
+      height: 450px;
+    }
+    .vc-tables__media {
+      height: 345px;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .vc-tables__card {
+      flex: 0 0 42vw;
+      min-width: 280px;
+      height: auto;
+    }
+    .vc-tables__media {
+      height: auto;
+      aspect-ratio: 1 / 1;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .vc-tables {
+      padding: 28px 0 36px;
+    }
+    .vc-tables__header,
+    .vc-tables__tabs-wrap,
+    .vc-tables__track {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+    .vc-tables__tabs-wrap::after {
+      left: 16px;
+      right: 16px;
+    }
+    .vc-tables__heading {
+      font-size: 21px;
+    }
+    .vc-tables__tab {
+      min-width: 96px;
+      padding: 8px 10px 10px;
+    }
+    .vc-tables__tab-img,
+    .vc-tables__tab-placeholder {
+      width: 78px;
+      height: 74px;
+    }
+    .vc-tables__tab-label {
+      font-size: 14px;
+    }
+    .vc-tables__track {
+      gap: 14px;
+    }
+    .vc-tables__card {
+      flex: 0 0 76vw;
+      min-width: 250px;
+    }
+    .vc-tables__title {
+      font-size: 16px;
+    }
+  }
+</style>
+
+{%- liquid
+  assign heading = section.settings.heading | default: 'Tables'
+  assign products_limit = section.settings.products_limit | default: 10
+  assign show_view_all = section.settings.show_view_all
+  assign view_all_label = section.settings.view_all_label | default: 'View all'
+  assign use_blocks = false
+  assign use_col_list = false
+  if section.blocks.size > 0
+    assign use_blocks = true
+  elsif section.settings.collections != blank
+    assign use_col_list = true
+  endif
+-%}
+
+<section class="vc-tables" id="vc-tables-{{ section.id }}" aria-label="{{ heading | escape }}">
+  <div class="vc-tables__header">
+    <h2 class="vc-tables__heading">{{ heading | escape }}</h2>
+    {%- if show_view_all -%}
+      {%- assign initial_url = '/collections/all' -%}
+      {%- if use_blocks -%}
+        {%- assign first_col = collections[section.blocks.first.settings.collection] -%}
+        {%- if first_col != blank -%}
+          {%- assign initial_url = first_col.url -%}
+        {%- endif -%}
+      {%- elsif use_col_list -%}
+        {%- assign first_col = section.settings.collections.first -%}
+        {%- if first_col != blank -%}
+          {%- assign initial_url = first_col.url -%}
+        {%- endif -%}
+      {%- else -%}
+        {%- assign initial_url = '/collections/bar-trolley' -%}
+      {%- endif -%}
+      <a href="{{ initial_url }}" class="vc-tables__view-all" id="vc-tables-view-all-{{ section.id }}">{{ view_all_label | escape }}</a>
+    {%- endif -%}
+  </div>
+
+  <div class="vc-tables__tabs-wrap">
+    <div class="vc-tables__tabs" role="tablist" aria-label="{{ heading | escape }} categories">
+      {%- if use_blocks -%}
+        {%- for block in section.blocks -%}
+          {%- assign cat_col = collections[block.settings.collection] -%}
+          {%- assign cat_name = block.settings.title | default: cat_col.title | default: 'Collection' -%}
+          {%- assign tab_id = block.id -%}
+          {%- assign tab_url = cat_col.url | default: '/collections/all' -%}
+          {%- assign is_default = forloop.first -%}
+          <button
+            type="button"
+            class="vc-tables__tab{% if is_default %} is-active{% endif %}"
+            role="tab"
+            aria-selected="{% if is_default %}true{% else %}false{% endif %}"
+            data-tab="{{ tab_id }}"
+            data-url="{{ tab_url }}"
+            {{ block.shopify_attributes }}
+          >
+            {%- if block.settings.image != blank -%}
+              <img
+                src="{{ block.settings.image | image_url: width: 240 }}"
+                alt="{{ cat_name | escape }}"
+                width="120"
+                height="115"
+                class="vc-tables__tab-img"
+                loading="lazy"
+              >
+            {%- elsif cat_col != blank and cat_col.image != blank -%}
+              <img
+                src="{{ cat_col.image | image_url: width: 240 }}"
+                alt="{{ cat_name | escape }}"
+                width="120"
+                height="115"
+                class="vc-tables__tab-img"
+                loading="lazy"
+              >
+            {%- elsif cat_col != blank and cat_col.products.first.featured_image != blank -%}
+              <img
+                src="{{ cat_col.products.first.featured_image | image_url: width: 240 }}"
+                alt="{{ cat_name | escape }}"
+                width="120"
+                height="115"
+                class="vc-tables__tab-img"
+                loading="lazy"
+              >
+            {%- else -%}
+              <div class="vc-tables__tab-placeholder">{{ cat_name }}</div>
+            {%- endif -%}
+            <span class="vc-tables__tab-label">{{ cat_name }}</span>
+          </button>
+        {%- endfor -%}
+      {%- elsif use_col_list -%}
+        {%- for cat_col in section.settings.collections -%}
+          {%- assign cat_name = cat_col.title -%}
+          {%- assign tab_id = cat_col.handle -%}
+          {%- assign is_default = forloop.first -%}
+          <button
+            type="button"
+            class="vc-tables__tab{% if is_default %} is-active{% endif %}"
+            role="tab"
+            aria-selected="{% if is_default %}true{% else %}false{% endif %}"
+            data-tab="{{ tab_id }}"
+            data-url="{{ cat_col.url }}"
+          >
+            {%- if cat_col.image != blank -%}
+              <img
+                src="{{ cat_col.image | image_url: width: 240 }}"
+                alt="{{ cat_name | escape }}"
+                width="120"
+                height="115"
+                class="vc-tables__tab-img"
+                loading="lazy"
+              >
+            {%- elsif cat_col.products.first.featured_image != blank -%}
+              <img
+                src="{{ cat_col.products.first.featured_image | image_url: width: 240 }}"
+                alt="{{ cat_name | escape }}"
+                width="120"
+                height="115"
+                class="vc-tables__tab-img"
+                loading="lazy"
+              >
+            {%- else -%}
+              <div class="vc-tables__tab-placeholder">{{ cat_name }}</div>
+            {%- endif -%}
+            <span class="vc-tables__tab-label">{{ cat_name }}</span>
+          </button>
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign table_cats = 'Consoles:consoles|Center Tables:center-tables|Coffee Tables:coffee-tables|Wooden Side Tables:wooden-side-tables|Side Tables:side-tables|Shoe Racks:shoe-racks|Bar Trolley:bar-trolley' | split: '|' -%}
+        {%- for cat in table_cats -%}
+          {%- assign cat_parts = cat | split: ':' -%}
+          {%- assign cat_name = cat_parts[0] -%}
+          {%- assign cat_handle = cat_parts[1] -%}
+          {%- assign cat_col = collections[cat_handle] -%}
+          {%- assign is_default = false -%}
+          {%- if cat_handle == 'bar-trolley' -%}
+            {%- assign is_default = true -%}
+          {%- endif -%}
+          <button
+            type="button"
+            class="vc-tables__tab{% if is_default %} is-active{% endif %}"
+            role="tab"
+            aria-selected="{% if is_default %}true{% else %}false{% endif %}"
+            data-tab="{{ cat_handle }}"
+            data-url="/collections/{{ cat_handle }}"
+          >
+            {%- if cat_col != blank and cat_col.image != blank -%}
+              <img
+                src="{{ cat_col.image | image_url: width: 240 }}"
+                alt="{{ cat_name | escape }}"
+                width="120"
+                height="115"
+                class="vc-tables__tab-img"
+                loading="lazy"
+              >
+            {%- elsif cat_col != blank and cat_col.products.first.featured_image != blank -%}
+              <img
+                src="{{ cat_col.products.first.featured_image | image_url: width: 240 }}"
+                alt="{{ cat_name | escape }}"
+                width="120"
+                height="115"
+                class="vc-tables__tab-img"
+                loading="lazy"
+              >
+            {%- else -%}
+              <div class="vc-tables__tab-placeholder">{{ cat_name }}</div>
+            {%- endif -%}
+            <span class="vc-tables__tab-label">{{ cat_name }}</span>
+          </button>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if use_blocks -%}
+    {%- for block in section.blocks -%}
+      {%- assign cat_col = collections[block.settings.collection] -%}
+      {%- assign tab_id = block.id -%}
+      {%- assign is_default = forloop.first -%}
+
+      <div
+        class="vc-tables__panel{% if is_default %} is-active{% endif %}"
+        data-panel="{{ tab_id }}"
+        role="tabpanel"
+      >
+        <div class="vc-tables__track">
+          {%- assign tab_products = block.settings.products -%}
+          {%- if tab_products != blank -%}
+            {%- for product in tab_products limit: products_limit -%}
+              <a href="{{ product.url }}" class="vc-tables__card">
+                <div class="vc-tables__media">
+                  {%- if product.featured_image != blank -%}
+                    <img
+                      src="{{ product.featured_image | image_url: width: 740 }}"
+                      alt="{{ product.title | escape }}"
+                      width="370"
+                      height="370"
+                      class="vc-tables__img"
+                      loading="lazy"
+                    >
+                  {%- else -%}
+                    {{ 'product-1' | placeholder_svg_tag: 'vc-tables__img' }}
+                  {%- endif -%}
+
+                  {%- if product.compare_at_price > product.price -%}
+                    {%- assign savings = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+                    <span class="vc-tables__discount">-{{ savings }}%</span>
+                  {%- endif -%}
+
+                  <div class="vc-tables__meta-bar">
+                    <span class="vc-tables__rating">4.5 <span class="vc-tables__rating-star">&#9733;</span> | 12</span>
+                    <span class="vc-tables__fast-badge">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+                      <span>Fast<br>Delivery</span>
+                    </span>
+                  </div>
+                </div>
+                <h3 class="vc-tables__title">{{ product.title | escape }}</h3>
+                <div class="vc-tables__prices">
+                  <span class="vc-tables__price">{{ product.price | money }}</span>
+                  {%- if product.compare_at_price > product.price -%}
+                    <span class="vc-tables__compare">{{ product.compare_at_price | money }}</span>
+                  {%- endif -%}
+                </div>
+              </a>
+            {%- endfor -%}
+          {%- elsif cat_col != blank and cat_col.products.size > 0 -%}
+            {%- for product in cat_col.products limit: products_limit -%}
+              <a href="{{ product.url }}" class="vc-tables__card">
+                <div class="vc-tables__media">
+                  {%- if product.featured_image != blank -%}
+                    <img
+                      src="{{ product.featured_image | image_url: width: 740 }}"
+                      alt="{{ product.title | escape }}"
+                      width="370"
+                      height="370"
+                      class="vc-tables__img"
+                      loading="lazy"
+                    >
+                  {%- else -%}
+                    {{ 'product-1' | placeholder_svg_tag: 'vc-tables__img' }}
+                  {%- endif -%}
+
+                  {%- if product.compare_at_price > product.price -%}
+                    {%- assign savings = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+                    <span class="vc-tables__discount">-{{ savings }}%</span>
+                  {%- endif -%}
+
+                  <div class="vc-tables__meta-bar">
+                    <span class="vc-tables__rating">4.5 <span class="vc-tables__rating-star">&#9733;</span> | 12</span>
+                    <span class="vc-tables__fast-badge">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+                      <span>Fast<br>Delivery</span>
+                    </span>
+                  </div>
+                </div>
+                <h3 class="vc-tables__title">{{ product.title | escape }}</h3>
+                <div class="vc-tables__prices">
+                  <span class="vc-tables__price">{{ product.price | money }}</span>
+                  {%- if product.compare_at_price > product.price -%}
+                    <span class="vc-tables__compare">{{ product.compare_at_price | money }}</span>
+                  {%- endif -%}
+                </div>
+              </a>
+            {%- endfor -%}
+          {%- else -%}
+            <p style="color:#6b7280;font-size:14px;padding:24px 0;">Select a collection in the block settings to display products.</p>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  {%- elsif use_col_list -%}
+    {%- for cat_col in section.settings.collections -%}
+      {%- assign tab_id = cat_col.handle -%}
+      {%- assign is_default = forloop.first -%}
+
+      <div
+        class="vc-tables__panel{% if is_default %} is-active{% endif %}"
+        data-panel="{{ tab_id }}"
+        role="tabpanel"
+      >
+        <div class="vc-tables__track">
+          {%- if cat_col.products.size > 0 -%}
+            {%- for product in cat_col.products limit: products_limit -%}
+              <a href="{{ product.url }}" class="vc-tables__card">
+                <div class="vc-tables__media">
+                  {%- if product.featured_image != blank -%}
+                    <img
+                      src="{{ product.featured_image | image_url: width: 740 }}"
+                      alt="{{ product.title | escape }}"
+                      width="370"
+                      height="370"
+                      class="vc-tables__img"
+                      loading="lazy"
+                    >
+                  {%- else -%}
+                    {{ 'product-1' | placeholder_svg_tag: 'vc-tables__img' }}
+                  {%- endif -%}
+
+                  {%- if product.compare_at_price > product.price -%}
+                    {%- assign savings = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+                    <span class="vc-tables__discount">-{{ savings }}%</span>
+                  {%- endif -%}
+
+                  <div class="vc-tables__meta-bar">
+                    <span class="vc-tables__rating">4.5 <span class="vc-tables__rating-star">&#9733;</span> | 12</span>
+                    <span class="vc-tables__fast-badge">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+                      <span>Fast<br>Delivery</span>
+                    </span>
+                  </div>
+                </div>
+                <h3 class="vc-tables__title">{{ product.title | escape }}</h3>
+                <div class="vc-tables__prices">
+                  <span class="vc-tables__price">{{ product.price | money }}</span>
+                  {%- if product.compare_at_price > product.price -%}
+                    <span class="vc-tables__compare">{{ product.compare_at_price | money }}</span>
+                  {%- endif -%}
+                </div>
+              </a>
+            {%- endfor -%}
+          {%- else -%}
+            <p style="color:#6b7280;font-size:14px;padding:24px 0;">No products found in {{ cat_col.title | escape }}.</p>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  {%- else -%}
+    {%- for cat in table_cats -%}
+    {%- assign cat_parts = cat | split: ':' -%}
+    {%- assign cat_name = cat_parts[0] -%}
+    {%- assign cat_handle = cat_parts[1] -%}
+    {%- assign cat_col = collections[cat_handle] -%}
+    {%- assign is_default = false -%}
+    {%- if cat_handle == 'bar-trolley' -%}
+      {%- assign is_default = true -%}
+    {%- endif -%}
+
+    <div
+      class="vc-tables__panel{% if is_default %} is-active{% endif %}"
+      data-panel="{{ cat_handle }}"
+      role="tabpanel"
+    >
+      <div class="vc-tables__track">
+        {%- if cat_col != blank and cat_col.products.size > 0 -%}
+          {%- for product in cat_col.products limit: 10 -%}
+            <a href="{{ product.url }}" class="vc-tables__card">
+              <div class="vc-tables__media">
+                {%- if product.featured_image != blank -%}
+                  <img
+                    src="{{ product.featured_image | image_url: width: 740 }}"
+                    alt="{{ product.title | escape }}"
+                    width="370"
+                    height="370"
+                    class="vc-tables__img"
+                    loading="{% if forloop.index <= 4 %}eager{% else %}lazy{% endif %}"
+                  >
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'vc-tables__img' }}
+                {%- endif -%}
+                <div class="vc-tables__rating">
+                  <span>{{ product.metafields.reviews.rating.value | default: '4.6' }}</span>
+                  <span class="vc-tables__rating-star">★</span>
+                  <span class="vc-tables__rating-sep">|</span>
+                  <span>{{ product.metafields.reviews.rating_count | default: '10' }}</span>
+                </div>
+                <div class="vc-tables__delivery">
+                  <svg width="13" height="16" viewBox="0 0 14 18" fill="none" aria-hidden="true">
+                    <path d="M8 1L1 10H7L6 17L13 8H7L8 1Z" fill="#111827" />
+                  </svg>
+                  <span class="vc-tables__delivery-text">
+                    <span>Fast</span>
+                    <span>Delivery</span>
+                  </span>
+                </div>
+              </div>
+              <div class="vc-tables__body">
+                <h3 class="vc-tables__title">{{ product.title }}</h3>
+                <div class="vc-tables__prices">
+                  <span class="vc-tables__price">{{ product.price | money_without_trailing_zeros }}</span>
+                  {%- if product.compare_at_price > product.price -%}
+                    <span class="vc-tables__compare">{{ product.compare_at_price | money_without_trailing_zeros }}</span>
+                  {%- endif -%}
+                </div>
+              </div>
+            </a>
+          {%- endfor -%}
+        {%- else -%}
+          {%- assign fallback_products = 'Elegant Modern Bar Cart Trolley with Glass Shelves|4.4|14|₹ 12,999|₹ 29,999;/products/bar-trolley-1;;Elegant Golden Bar Trolley with Dual Glass Tiers|4.5|6|₹ 15,999|₹ 36,999;/products/bar-trolley-2;;Contemporary Bar Trolley with Decorative Frame|4.7|10|₹ 16,599|₹ 38,999;/products/bar-trolley-3;;Luxury Gold Bar Cart with Built-In Bottle Rack|4.6|10|₹ 16,599|₹ 38,999;/products/bar-trolley-4;;Modern Geometric Bar Trolley|4.6|11|₹ 16,599|;/products/bar-trolley-5' | split: ';;' -%}
+          {%- for fb in fallback_products -%}
+            {%- assign fb_pair = fb | split: ';' -%}
+            {%- assign fb_data = fb_pair[0] | split: '|' -%}
+            {%- assign fb_url = fb_pair[1] -%}
+            <a href="{{ fb_url }}" class="vc-tables__card">
+              <div class="vc-tables__media">
+                {{ 'product-1' | placeholder_svg_tag: 'vc-tables__img' }}
+                <div class="vc-tables__rating">
+                  <span>{{ fb_data[1] }}</span>
+                  <span class="vc-tables__rating-star">★</span>
+                  <span class="vc-tables__rating-sep">|</span>
+                  <span>{{ fb_data[2] }}</span>
+                </div>
+                <div class="vc-tables__delivery">
+                  <svg width="13" height="16" viewBox="0 0 14 18" fill="none" aria-hidden="true">
+                    <path d="M8 1L1 10H7L6 17L13 8H7L8 1Z" fill="#111827" />
+                  </svg>
+                  <span class="vc-tables__delivery-text">
+                    <span>Fast</span>
+                    <span>Delivery</span>
+                  </span>
+                </div>
+              </div>
+              <div class="vc-tables__body">
+                <h3 class="vc-tables__title">{{ fb_data[0] }}</h3>
+                <div class="vc-tables__prices">
+                  <span class="vc-tables__price">{{ fb_data[3] }}</span>
+                  {%- if fb_data[4] != blank -%}
+                    <span class="vc-tables__compare">{{ fb_data[4] }}</span>
+                  {%- endif -%}
+                </div>
+              </div>
+            </a>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+    {%- endfor -%}
+  {%- endif -%}
+</section>
+
+<script>
+  (function () {
+    const root = document.getElementById('vc-tables-{{ section.id }}');
+    if (!root) return;
+
+    const tabs = root.querySelectorAll('.vc-tables__tab');
+    const panels = root.querySelectorAll('.vc-tables__panel');
+    const viewAll = document.getElementById('vc-tables-view-all-{{ section.id }}');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-tab');
+        const url = tab.getAttribute('data-url');
+        tabs.forEach((t) => {
+          t.classList.remove('is-active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('is-active');
+        tab.setAttribute('aria-selected', 'true');
+
+        panels.forEach((p) => {
+          p.classList.toggle('is-active', p.getAttribute('data-panel') === target);
+        });
+        if (viewAll && url) viewAll.setAttribute('href', url);
+      });
+    });
+
+    root.querySelectorAll('.vc-tables__track').forEach((track) => {
+      let isDown = false;
+      let startX = 0;
+      let scrollLeft = 0;
+      let moved = false;
+
+      track.addEventListener('mousedown', (e) => {
+        isDown = true;
+        moved = false;
+        startX = e.pageX - track.offsetLeft;
+        scrollLeft = track.scrollLeft;
+        track.classList.add('is-dragging');
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!isDown) return;
+        isDown = false;
+        track.classList.remove('is-dragging');
+      });
+
+      track.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - track.offsetLeft;
+        const walk = (x - startX) * 1.4;
+        if (Math.abs(walk) > 4) moved = true;
+        track.scrollLeft = scrollLeft - walk;
+      });
+
+      track.addEventListener('click', (e) => {
+        if (moved) {
+          e.preventDefault();
+          moved = false;
+        }
+      });
+
+      track.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && track.scrollWidth > track.clientWidth) {
+          e.preventDefault();
+          track.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Tables Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Tables"
+    },
+    {
+      "type": "collection_list",
+      "id": "collections",
+      "label": "Collections (auto-generate tabs)",
+      "limit": 12
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "min": 4,
+      "max": 16,
+      "step": 1,
+      "label": "Products per tab",
+      "default": 10
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show 'View all' link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "'View all' label",
+      "default": "View all"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Category Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Tab label (defaults to collection title)"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "Products (optional, overrides collection)",
+          "limit": 16
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Tab thumbnail (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tables Products"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,56 @@
+<section class="related-products">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+    </div>
+
+    <div class="carousel-wrapper" data-carousel>
+      <button type="button" class="carousel-btn carousel-btn--prev" data-carousel-prev aria-label="Previous">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div class="carousel-track" data-carousel-track>
+        {%- assign related_collection = product.collections.first | default: collections.all -%}
+        {%- for rel_product in related_collection.products limit: 8 -%}
+          {%- unless rel_product.id == product.id -%}
+            <div class="carousel-item">
+              {% render 'product-card', product: rel_product %}
+            </div>
+          {%- endunless -%}
+        {%- endfor -%}
+      </div>
+      <button type="button" class="carousel-btn carousel-btn--next" data-carousel-next aria-label="Next">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .related-products {
+    padding: 56px 0;
+    border-top: 1px solid var(--color-border);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Related Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "You May Also Like"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Related Products"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {}
+    },
+    "related_products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You May Also Like"
+      }
+    },
+    "product_reviews": {
+      "type": "product-reviews",
+      "blocks": {
+        "r1": { "type": "review", "settings": { "quote": "Exceeded expectations! The finish and detailing look truly premium.", "author": "Meera K." } },
+        "r2": { "type": "review", "settings": { "quote": "Delivered on time with zero damage. Worth every rupee.", "author": "Siddharth V." } },
+        "r3": { "type": "review", "settings": { "quote": "Matched our interior palette perfectly. Highly recommended!", "author": "Kavita R." } }
+      },
+      "block_order": ["r1", "r2", "r3"],
+      "settings": {
+        "heading": "Customer Reviews"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related_products",
+    "product_reviews"
+  ]
+}

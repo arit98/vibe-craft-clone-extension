@@ -1,0 +1,17 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gift Card &ndash; {{ shop.name }}</title>
+    <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+  </head>
+  <body>
+    <main style="font-family: sans-serif; text-align: center; padding: 48px 20px;">
+      <h1>{{ shop.name }}</h1>
+      <p>Gift Card Balance: <strong>{{ gift_card.balance | money }}</strong></p>
+      <p>Code: <code>{{ gift_card.code | format_code }}</code></p>
+    </main>
+  </body>
+</html>

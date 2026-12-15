@@ -1,17 +1,21 @@
 <style>
   #shopify-section-{{ section.id }} {
-    position: sticky;
+    position: fixed;
     top: 0;
-    z-index: 50;
+    left: 0;
+    right: 0;
+    z-index: 1000;
   }
 
   .vc-header {
     background-color: #19391f;
     color: #ffffff;
     width: 100%;
-    position: sticky;
+    position: fixed;
     top: 0;
-    z-index: 50;
+    left: 0;
+    right: 0;
+    z-index: 1000;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   }
 
@@ -395,6 +399,138 @@
       gap: 14px;
     }
   }
+  .vc-header__mobile-sub {
+    display: none;
+  }
+
+  @media (max-width: 1023px) {
+    .vc-header__inner {
+      padding: 0 12px;
+      height: 56px;
+      width: 100%;
+      box-sizing: border-box;
+      max-width: 100%;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .vc-header__logo {
+      flex: 1 1 auto;
+      justify-content: center;
+      min-width: 0;
+    }
+    .vc-header__icon-btn--search {
+      display: none;
+    }
+    .vc-header__mobile-sub {
+      display: block;
+      padding: 4px 12px 12px;
+      box-sizing: border-box;
+    }
+    .vc-header__mobile-search {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 4px 6px 4px 14px;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .vc-header__mobile-search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      color: #1f2937;
+      background: transparent;
+      min-width: 0;
+      height: 36px;
+    }
+    .vc-header__mobile-ai-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #eaf2ec;
+      color: #19391f;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .vc-header__mobile-cats {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+    .vc-header__mobile-cats::-webkit-scrollbar {
+      display: none;
+    }
+    .vc-header__mobile-cat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: #ffffff;
+      flex: 0 0 auto;
+      width: 62px;
+    }
+    .vc-header__mobile-cat-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .vc-header__mobile-cat-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* Scrolled compact mobile header */
+    .vc-header {
+      transition: border-radius 0.3s ease, background-color 0.3s ease;
+    }
+    .vc-header__mobile-search {
+      transition: margin 0.3s cubic-bezier(0.4, 0, 0.2, 1), height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .vc-header__mobile-sub {
+      transition: padding-top 0.3s ease;
+    }
+    .vc-header--scrolled {
+      border-radius: 0 0 20px 20px;
+      background-color: rgba(25, 57, 31, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .vc-header--scrolled .vc-header__logo,
+    .vc-header--scrolled .vc-header__icon-btn[aria-label="Account"] {
+      display: none;
+    }
+    .vc-header--scrolled .vc-header__mobile-cat-img {
+      display: none;
+    }
+    .vc-header--scrolled .vc-header__mobile-sub {
+      padding-top: 0;
+    }
+    .vc-header--scrolled .vc-header__mobile-search {
+      margin: -48px 48px 10px;
+      height: 40px;
+    }
+  }
 </style>
 
 <header class="vc-header" role="banner">
@@ -725,7 +861,7 @@
         </svg>
       </a>
 
-      <a href="{{ routes.search_url }}" class="vc-header__icon-btn" aria-label="Search">
+      <a href="{{ routes.search_url }}" class="vc-header__icon-btn vc-header__icon-btn--search" aria-label="Search">
         <svg
           width="24"
           height="24"
@@ -761,7 +897,78 @@
       </a>
     </div>
   </div>
+
+  <div class="vc-header__mobile-sub">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="vc-header__mobile-search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M20 20L16.2 16.2" stroke-linecap="round" />
+      </svg>
+      <input
+        type="search"
+        name="q"
+        class="vc-header__mobile-search-input"
+        placeholder="Search decor, lamps, mirrors..."
+        aria-label="Search"
+      >
+      <a href="{{ routes.search_url }}" class="vc-header__mobile-ai-btn" aria-label="AI Search">
+        <span>✦</span>
+        <span>AI</span>
+      </a>
+    </form>
+
+    <div class="vc-header__mobile-cats" aria-label="Categories">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- assign col = collections[block.settings.collection] -%}
+          {%- assign cat_label = block.settings.label | default: col.title | default: 'Category' -%}
+          {%- assign cat_img = block.settings.image | default: col.featured_image -%}
+          <a href="{{ col.url | default: '/collections/all' }}" class="vc-header__mobile-cat">
+            {%- if cat_img != blank -%}
+              {{ cat_img | image_url: width: 120 | image_tag: alt: cat_label, class: 'vc-header__mobile-cat-img', loading: 'lazy' }}
+            {%- else -%}
+              <span class="vc-header__mobile-cat-img"></span>
+            {%- endif -%}
+            <span class="vc-header__mobile-cat-label">{{ cat_label | escape }}</span>
+          </a>
+        {%- endfor -%}
+      {%- elsif main_menu != blank and main_menu.links.size > 0 -%}
+        {%- for link in main_menu.links -%}
+          {%- assign link_img = link.object.image | default: link.object.featured_image -%}
+          <a href="{{ link.url }}" class="vc-header__mobile-cat">
+            {%- if link_img != blank -%}
+              {{ link_img | image_url: width: 120 | image_tag: alt: link.title, class: 'vc-header__mobile-cat-img', loading: 'lazy' }}
+            {%- else -%}
+              <span class="vc-header__mobile-cat-img"></span>
+            {%- endif -%}
+            <span class="vc-header__mobile-cat-label">{{ link.title | escape }}</span>
+          </a>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
 </header>
+
+<script>
+  (function () {
+    var header = document.querySelector('.vc-header');
+    if (!header) return;
+    function syncHeaderOffset() {
+      document.body.style.paddingTop = header.offsetHeight + 'px';
+    }
+    syncHeaderOffset();
+    window.addEventListener('resize', syncHeaderOffset);
+    function onScroll() {
+      if (window.scrollY > 40) {
+        header.classList.add('vc-header--scrolled');
+      } else {
+        header.classList.remove('vc-header--scrolled');
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
 
 {% schema %}
 {

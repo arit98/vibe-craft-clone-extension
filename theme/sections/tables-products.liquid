@@ -347,6 +347,115 @@
       font-size: 16px;
     }
   }
+  @media (max-width: 767px) {
+    .vc-tables {
+      padding: 16px 0;
+    }
+
+    .vc-tables__tabs {
+      gap: 6px;
+      padding: 0 12px;
+    }
+
+    .vc-tables__tab {
+      padding: 6px 8px 8px;
+      min-width: 76px;
+    }
+
+    .vc-tables__tab-img,
+    .vc-tables__tab-placeholder {
+      width: 58px;
+      height: 58px;
+    }
+
+    .vc-tables__tab-label {
+      font-size: 11px;
+    }
+
+    .vc-tables__grid,
+    .vc-tables__track {
+      gap: 12px;
+      padding: 0 16px;
+    }
+
+    .vc-tables__card {
+      flex: 0 0 46% !important;
+      max-width: 175px !important;
+      min-width: 150px !important;
+      height: auto;
+      border: none;
+      border-radius: 0;
+      background-color: transparent;
+    }
+
+    .vc-tables__media {
+      height: auto;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+    }
+
+    .vc-tables__rating {
+      left: 6px;
+      bottom: 6px;
+      border-radius: 9999px;
+      padding: 2px 6px;
+      font-size: 10px;
+      gap: 2px;
+    }
+
+    .vc-tables__rating-star {
+      font-size: 9.5px;
+    }
+
+    .vc-tables__delivery,
+    .vc-tables__fast-badge {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      background-color: #ffffff;
+      color: #111827;
+      border-radius: 10px 0 0 0;
+      padding: 3px 5px 3px 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      box-shadow: none;
+    }
+
+    .vc-tables__delivery svg,
+    .vc-tables__fast-badge svg {
+      width: 9px;
+      height: 9px;
+      flex-shrink: 0;
+    }
+
+    .vc-tables__delivery-text,
+    .vc-tables__fast-badge span {
+      font-size: 8.5px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #111827;
+    }
+
+    .vc-tables__body {
+      padding: 8px 2px 4px;
+    }
+
+    .vc-tables__title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #111827;
+      margin: 0 0 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vc-tables__price {
+      font-size: 14px;
+      font-weight: 700;
+    }
+  }
 </style>
 
 {%- liquid

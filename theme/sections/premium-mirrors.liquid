@@ -130,6 +130,26 @@
       grid-template-columns: 1fr;
     }
   }
+  @media (max-width: 767px) {
+    #vc-pm-{{ section.id }} .vc-pm__grid {
+      display: flex !important;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 16px;
+    }
+
+    #vc-pm-{{ section.id }} .vc-pm__grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    #vc-pm-{{ section.id }} .vc-pm__card {
+      flex: 0 0 74% !important;
+      scroll-snap-align: start;
+    }
+  }
 </style>
 
 <section id="vc-pm-{{ section.id }}" aria-label="{{ heading | escape }}">

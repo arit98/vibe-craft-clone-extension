@@ -19,6 +19,22 @@ body {
   max-width: 100%;
 }
 
+.vc-carousel-section {
+  margin: 14px;
+}
+
+.vc-tables, .vc-col-carousel{
+  margin: 4px;
+}
+
+.vc-col-carousel__track, .vc-tables__panel{
+  margin: 16px;
+}
+
+.vc-pop__track {
+  margin: 14px;
+}
+
 img {
   max-width: 100%;
   height: auto;

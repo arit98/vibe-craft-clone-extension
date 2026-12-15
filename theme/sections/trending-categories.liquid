@@ -128,6 +128,58 @@
       font-size: 15px;
     }
   }
+  .vc-trending__dots {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .vc-carousel__track {
+      display: flex !important;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 12px;
+    }
+
+    .vc-carousel__track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .vc-carousel__card {
+      flex: 0 0 36% !important;
+      max-width: 145px !important;
+      min-width: 120px !important;
+      scroll-snap-align: start;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .vc-trending__dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .vc-trending__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #d1d5db;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .vc-trending__dot.is-active {
+      width: 22px;
+      background: #111827;
+    }
+  }
 </style>
 
 <section class="vc-carousel-section" aria-label="Featured Products">
@@ -244,7 +296,44 @@
       {%- endfor -%}
     {%- endif -%}
   </div>
+  <div class="vc-trending__dots" aria-label="Carousel pagination"></div>
 </section>
+
+<script>
+  (function () {
+    var section = document.currentScript && document.currentScript.previousElementSibling;
+    if (!section) return;
+    var track = section.querySelector('.vc-carousel__track');
+    var dotsWrap = section.querySelector('.vc-trending__dots');
+    if (!track || !dotsWrap) return;
+    var items = Array.prototype.slice.call(track.children);
+    if (items.length < 2) return;
+
+    dotsWrap.innerHTML = '';
+    var dots = items.map(function (_, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'vc-trending__dot' + (idx === 0 ? ' is-active' : '');
+      btn.setAttribute('aria-label', 'Go to slide ' + (idx + 1));
+      btn.addEventListener('click', function () {
+        track.scrollTo({ left: items[idx].offsetLeft - 16, behavior: 'smooth' });
+      });
+      dotsWrap.appendChild(btn);
+      return btn;
+    });
+
+    track.addEventListener('scroll', function () {
+      var scrollLeft = track.scrollLeft + 24;
+      var active = 0;
+      items.forEach(function (el, idx) {
+        if (el.offsetLeft <= scrollLeft) active = idx;
+      });
+      dots.forEach(function (d, idx) {
+        d.classList.toggle('is-active', idx === active);
+      });
+    }, { passive: true });
+  })();
+</script>
 
 <script>
   (function () {
